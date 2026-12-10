@@ -445,11 +445,11 @@ export const StockPage: FC = () => {
         <head>
           <title>SVM Crackers - Stock Report (${selectedYear})</title>
           <style>
-            body { font-family: Arial, sans-serif; padding: 20px; font-size: 12px; color: #111; }
+            body { font-family: Arial, sans-serif; padding: 20px; font-size: 13px; font-weight: bold; color: #111; }
             h2 { margin: 0 0 4px; text-transform: uppercase; color: #1E3A8A; }
-            .sub { color: #666; margin-bottom: 16px; font-size: 11px; }
-            table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-            th, td { border: 1px solid #CBD5E1; padding: 6px 8px; text-align: left; }
+            .sub { color: #666; margin-bottom: 16px; font-size: 12px; font-weight: bold; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; font-weight: bold; }
+            th, td { border: 1px solid #CBD5E1; padding: 6px 8px; text-align: left; font-weight: bold; }
             th { background-color: #F1F5F9; font-weight: bold; }
             .text-right { text-align: right; }
             .text-center { text-align: center; }

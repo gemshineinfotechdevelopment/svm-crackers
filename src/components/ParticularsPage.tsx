@@ -524,6 +524,7 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
           rateType,
           customerGst,
           customerName,
+          agent,
           customerMobile,
           customerAddress,
           companyName,
@@ -1065,6 +1066,7 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
       if (editBillData.rateType) setRateType(editBillData.rateType);
       if (editBillData.priceMap) setSelectedPriceMap(editBillData.priceMap);
       setDiscountRs(String(editBillData.discount ?? '0'));
+      setDiscountPercent(String(editBillData.discountPercent ?? '0'));
       setPackingRs(String(editBillData.packing ?? ''));
       setCompanyName(editBillData.companyName || storeSettings.companyName || 'S.V.M Fireworks Agencies');
       setPaymentMode(editBillData.paymentMode || 'Cash');
@@ -1128,6 +1130,9 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
     }, 0);
   }, [productRows]);
 
+  const hasDiscountRs = (parseFloat(discountRs) || 0) > 0;
+  const hasDiscountPercent = !hasDiscountRs && (parseFloat(discountPercent) || 0) > 0;
+
   const discountAmount = useMemo(() => {
     const dVal = parseFloat(discountRs) || 0;
     const dPct = parseFloat(discountPercent) || 0;
@@ -1168,6 +1173,7 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
       date: billDate,
       rateType: rateType,
       customerName: customerName.trim(),
+      agent: agent.trim(),
       customerPhone: customerMobile.trim(),
       customerAddress: customerAddress.trim(),
       customerGst: customerGst.trim(),
@@ -1541,8 +1547,8 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
         companyWhatsapp: storeSettings.whatsapp,
         logoUrl: storeSettings.logoUrl,
         subtotal: subtotal,
-        discount: discountAmount,
-        discountPercent: discountPercent,
+        discount: hasDiscountRs ? `₹${discountAmount}` : discountAmount,
+        discountPercent: hasDiscountPercent ? discountPercent : '',
         packing: packingAmount,
         packingCharges: packingAmount,
         packingPercent: packingPercent,
@@ -1706,8 +1712,8 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
       companyWhatsapp: storeSettings.whatsapp,
       logoUrl: storeSettings.logoUrl,
       subtotal: subtotal,
-      discount: discountAmount,
-      discountPercent: discountPercent,
+      discount: hasDiscountRs ? `₹${discountAmount}` : discountAmount,
+      discountPercent: hasDiscountPercent ? discountPercent : '',
       packing: packingAmount,
       packingCharges: packingAmount,
       packingPercent: packingPercent,
@@ -2441,7 +2447,7 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
               getOptionDisabled={(opt) => Boolean(opt.isOutOfStock || (typeof opt.qty === 'number' && opt.qty <= 0))}
               getOptionLabel={(opt) => {
                 const isOut = Boolean(opt.isOutOfStock || (typeof opt.qty === 'number' && opt.qty <= 0));
-                return `${opt.slNo ? `[#${opt.slNo}] ` : opt.sku ? `[${opt.sku}] ` : ''}${opt.name} - ₹${getRateForType(opt, rateType, Boolean(selectedPriceMap))}${isOut ? ' [OUT OF STOCK - CANNOT BILL]' : ''}`;
+                return `${opt.name} - ₹${getRateForType(opt, rateType, Boolean(selectedPriceMap))}${isOut ? ' [OUT OF STOCK - CANNOT BILL]' : ''}`;
               }}
               renderOption={(props, opt) => {
                 const isOut = Boolean(opt.isOutOfStock || (typeof opt.qty === 'number' && opt.qty <= 0));
@@ -2459,7 +2465,7 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                     }}
                   >
                     <span style={{ color: isOut ? '#DC2626' : 'inherit', textDecoration: isOut ? 'line-through' : 'none' }}>
-                      {opt.slNo ? `[#${opt.slNo}] ` : opt.sku ? `[${opt.sku}] ` : ''}{opt.name} - ₹{getRateForType(opt, rateType, Boolean(selectedPriceMap))}
+                      {opt.name} - ₹{getRateForType(opt, rateType, Boolean(selectedPriceMap))}
                     </span>
                     {isOut && (
                       <span style={{ fontSize: '10px', color: '#B91C1C', fontWeight: 800, backgroundColor: '#FEE2E2', border: '1px solid #FCA5A5', padding: '1px 6px', borderRadius: '3px', marginLeft: '6px' }}>
@@ -2472,17 +2478,10 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
               filterOptions={(options, state) => {
                 const input = state.inputValue.toLowerCase().trim();
                 if (!input) return options;
-                const cleanInput = input.replace(/^#+/, '').trim();
-                const digits = cleanInput.replace(/\D/g, '');
                 return options.filter((opt) => {
                   const cleanName = opt.name.toLowerCase().trim();
                   const strippedName = cleanName.replace(/^[^a-z0-9]+/i, '');
-                  const matchName = cleanName.startsWith(input) || strippedName.startsWith(input) || cleanName.startsWith(cleanInput);
-                  const slStr = opt.slNo !== undefined && opt.slNo !== null ? String(opt.slNo).trim().toLowerCase() : '';
-                  const skuStr = opt.sku ? String(opt.sku).trim().toLowerCase() : '';
-                  const matchSlNo = slStr ? (slStr.startsWith(cleanInput) || (digits ? slStr.startsWith(digits) : false)) : false;
-                  const matchSku = skuStr ? skuStr.startsWith(cleanInput) : false;
-                  return matchName || matchSku || matchSlNo;
+                  return cleanName.startsWith(input) || strippedName.startsWith(input);
                 });
               }}
               value={selectedCatalogProduct}
@@ -2501,7 +2500,7 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  placeholder="Select or Search Product (Name / S.No)..."
+                  placeholder="Select or Search Product by Name..."
                   sx={{
                     '& .MuiOutlinedInput-root': {
                       height: '26px',
@@ -2846,14 +2845,24 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                 <input
                   type="number"
                   value={discountPercent}
+                  disabled={hasDiscountRs}
+                  placeholder="0"
                   onChange={(e) => {
-                    setDiscountPercent(e.target.value);
-                    const pct = parseFloat(e.target.value) || 0;
-                    setDiscountRs(((subtotal * pct) / 100).toFixed(0));
+                    const val = e.target.value;
+                    setDiscountPercent(val);
+                    if ((parseFloat(val) || 0) > 0) {
+                      setDiscountRs('');
+                    }
                   }}
                   onWheel={(e) => (e.target as HTMLElement).blur()}
                   className="erp-input"
-                  style={{ width: '150px', textAlign: 'right' }}
+                  style={{
+                    width: '150px',
+                    textAlign: 'right',
+                    backgroundColor: hasDiscountRs ? '#E2E8F0' : undefined,
+                    color: hasDiscountRs ? '#94A3B8' : undefined,
+                    cursor: hasDiscountRs ? 'not-allowed' : undefined,
+                  }}
                 />
               </Box>
 
@@ -2865,14 +2874,24 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                 <input
                   type="number"
                   value={discountRs}
+                  disabled={hasDiscountPercent}
+                  placeholder="0"
                   onChange={(e) => {
-                    setDiscountRs(e.target.value);
-                    const val = parseFloat(e.target.value) || 0;
-                    setDiscountPercent(subtotal > 0 ? ((val / subtotal) * 100).toFixed(2) : '0');
+                    const val = e.target.value;
+                    setDiscountRs(val);
+                    if ((parseFloat(val) || 0) > 0) {
+                      setDiscountPercent('');
+                    }
                   }}
                   onWheel={(e) => (e.target as HTMLElement).blur()}
                   className="erp-input"
-                  style={{ width: '150px', textAlign: 'right' }}
+                  style={{
+                    width: '150px',
+                    textAlign: 'right',
+                    backgroundColor: hasDiscountPercent ? '#E2E8F0' : undefined,
+                    color: hasDiscountPercent ? '#94A3B8' : undefined,
+                    cursor: hasDiscountPercent ? 'not-allowed' : undefined,
+                  }}
                 />
               </Box>
 

@@ -321,7 +321,8 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
   // Discount Calculation
   let discountPercent = '0';
   let discountAmount = 0;
-  if (bill.discountPercent !== undefined && bill.discountPercent !== null && bill.discountPercent !== '') {
+  let isFlatDiscount = false;
+  if (bill.discountPercent !== undefined && bill.discountPercent !== null && String(bill.discountPercent).trim() !== '' && (parseFloat(String(bill.discountPercent)) || 0) > 0) {
     const dPct = parseFloat(String(bill.discountPercent)) || 0;
     discountPercent = Number.isInteger(dPct) ? String(dPct) : dPct.toFixed(2);
     discountAmount = (subtotal * dPct) / 100;
@@ -333,6 +334,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
       discountAmount = (subtotal * dVal) / 100;
     } else {
       discountAmount = dVal;
+      isFlatDiscount = dVal > 0 && rawDisc.startsWith('₹');
       const pct = subtotal > 0 ? (discountAmount / subtotal) * 100 : 0;
       discountPercent = Number.isInteger(pct) ? String(pct) : pct.toFixed(0);
     }
@@ -382,6 +384,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
         backgroundColor: '#FFFFFF',
         color: '#000000',
         fontFamily: 'Arial, "Helvetica Neue", Helvetica, sans-serif',
+        fontWeight: 700,
         boxSizing: 'border-box',
       }}
     >
@@ -471,7 +474,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                     >
                       <div
                         style={{
-                          fontSize: '16px',
+                          fontSize: '17px',
                           fontWeight: 800,
                           letterSpacing: '0.04em',
                           lineHeight: 1.2,
@@ -482,7 +485,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                       </div>
                       <div
                         style={{
-                          fontSize: '13.5px',
+                          fontSize: '14.5px',
                           fontWeight: 800,
                           letterSpacing: '0.03em',
                           lineHeight: 1.25,
@@ -494,7 +497,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                       </div>
                       <div
                         style={{
-                          fontSize: '10.5px',
+                          fontSize: '11.5px',
                           fontWeight: 700,
                           lineHeight: 1.25,
                           marginTop: '2px',
@@ -505,7 +508,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                       </div>
                       <div
                         style={{
-                          fontSize: '10.5px',
+                          fontSize: '11.5px',
                           fontWeight: 700,
                           lineHeight: 1.25,
                           color: '#000000',
@@ -523,7 +526,8 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'center',
-                        fontSize: '10.5px',
+                        fontSize: '11.5px',
+                        fontWeight: 700,
                         lineHeight: 1.45,
                         color: '#000000',
                       }}
@@ -532,7 +536,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
                           <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                         </svg>
-                        <span style={{ fontWeight: 600 }}>{companyPhones}</span>
+                        <span style={{ fontWeight: 700 }}>{companyPhones}</span>
                       </div>
                       <div
                         style={{
@@ -545,7 +549,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
                           <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                         </svg>
-                        <span style={{ fontWeight: 500, wordBreak: 'break-all' }}>
+                        <span style={{ fontWeight: 700, wordBreak: 'break-all' }}>
                           {companyEmail}
                         </span>
                       </div>
@@ -562,8 +566,8 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                   >
                     <span
                       style={{
-                        fontSize: '13px',
-                        fontWeight: 700,
+                        fontSize: '14px',
+                        fontWeight: 800,
                         textDecoration: 'underline',
                         textUnderlineOffset: '2px',
                         letterSpacing: '0.04em',
@@ -579,7 +583,8 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                       display: 'flex',
                       alignItems: 'stretch',
                       borderBottom: '1px solid #000000',
-                      fontSize: '11px',
+                      fontSize: '12px',
+                      fontWeight: 700,
                     }}
                   >
                     {/* Left: To */}
@@ -597,24 +602,24 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                             border: '1px solid #000000',
                             padding: '0.5px 4px',
                             fontWeight: 700,
-                            fontSize: '11px',
+                            fontSize: '12px',
                             marginRight: '8px',
                             lineHeight: 1.1,
                           }}
                         >
                           To
                         </span>
-                        <span style={{ fontWeight: 700, textTransform: 'uppercase', fontSize: '11.5px' }}>
+                        <span style={{ fontWeight: 700, textTransform: 'uppercase', fontSize: '12.5px' }}>
                           {bill.customerName || 'CASH'}
                         </span>
                       </div>
                       {(bill.customerAddress || bill.customerCity) && (
-                        <div style={{ paddingLeft: '32px', textTransform: 'capitalize' }}>
+                        <div style={{ paddingLeft: '32px', textTransform: 'capitalize', fontWeight: 700 }}>
                           {bill.customerAddress || bill.customerCity}
                         </div>
                       )}
                       {bill.customerPhone && (
-                        <div style={{ paddingLeft: '32px', fontWeight: 600 }}>
+                        <div style={{ paddingLeft: '32px', fontWeight: 700 }}>
                           {bill.customerPhone}
                         </div>
                       )}
@@ -632,7 +637,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'flex-start', gap: '8px' }}>
-                        <span style={{ fontWeight: 600 }}>Estimate No:</span>
+                        <span style={{ fontWeight: 700 }}>Estimate No:</span>
                         <span style={{ fontWeight: 700 }}>{bill.billNo || '1'}</span>
                       </div>
                       <div
@@ -643,9 +648,22 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                           marginTop: '2px',
                         }}
                       >
-                        <span style={{ fontWeight: 600 }}>Date :</span>
+                        <span style={{ fontWeight: 700 }}>Date :</span>
                         <span style={{ fontWeight: 700 }}>{formattedDate}</span>
                       </div>
+                      {bill.agent && bill.agent.trim() !== '' && (
+                        <div
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'flex-start',
+                            gap: '8px',
+                            marginTop: '2px',
+                          }}
+                        >
+                          <span style={{ fontWeight: 700 }}>Agent :</span>
+                          <span style={{ fontWeight: 700 }}>{bill.agent.trim()}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </>
@@ -656,7 +674,8 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                 style={{
                   width: '100%',
                   borderCollapse: 'collapse',
-                  fontSize: '11px',
+                  fontSize: '12px',
+                  fontWeight: 700,
                   backgroundColor: '#FFFFFF',
                   tableLayout: 'fixed',
                 }}
@@ -764,7 +783,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                             borderRight: '1px solid #000000',
                             textAlign: 'center',
                             padding: '2px 2px',
-                            fontWeight: 500,
+                            fontWeight: 700,
                           }}
                         >
                           {rowSNo}
@@ -776,7 +795,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                             borderRight: '1px solid #000000',
                             textAlign: 'center',
                             padding: '2px 2px',
-                            fontWeight: 600,
+                            fontWeight: 700,
                           }}
                         >
                           {codeDisplay}
@@ -788,7 +807,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                             borderRight: '1px solid #000000',
                             textAlign: 'left',
                             padding: '2px 8px',
-                            fontWeight: 500,
+                            fontWeight: 700,
                             overflow: 'hidden',
                             whiteSpace: 'nowrap',
                           }}
@@ -823,10 +842,10 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                           }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
-                            <span style={{ width: '48%', textAlign: 'right', paddingRight: '4px', fontWeight: 600 }}>
+                            <span style={{ width: '48%', textAlign: 'right', paddingRight: '4px', fontWeight: 700 }}>
                               {rate}
                             </span>
-                            <span style={{ width: '52%', textAlign: 'left', paddingLeft: '4px', fontWeight: 600 }}>
+                            <span style={{ width: '52%', textAlign: 'left', paddingLeft: '4px', fontWeight: 700 }}>
                               / {content}
                             </span>
                           </div>
@@ -837,7 +856,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                           style={{
                             textAlign: 'right',
                             paddingRight: '10px',
-                            fontWeight: 600,
+                            fontWeight: 700,
                           }}
                         >
                           {formatCurrency(rowAmount)}
@@ -880,9 +899,9 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                             borderRight: '1px solid #000000',
                             borderBottom: '1px solid #000000',
                             textAlign: 'center',
-                            fontWeight: 600,
+                            fontWeight: 700,
                             padding: '2px 4px',
-                            fontSize: '11px',
+                            fontSize: '12px',
                           }}
                         >
                           Sub Total
@@ -893,9 +912,9 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                           style={{
                             borderBottom: '1px solid #000000',
                             textAlign: 'right',
-                            fontWeight: 600,
+                            fontWeight: 700,
                             paddingRight: '10px',
-                            fontSize: '11px',
+                            fontSize: '12px',
                           }}
                         >
                           {formatCurrency(subtotal)}
@@ -909,20 +928,20 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                             borderRight: '1px solid #000000',
                             borderBottom: '1px solid #000000',
                             textAlign: 'center',
-                            fontWeight: 600,
+                            fontWeight: 700,
                             padding: '2px 4px',
-                            fontSize: '11px',
+                            fontSize: '12px',
                           }}
                         >
-                          Discount ({discountPercent}%)
+                          {isFlatDiscount ? 'Discount' : `Discount (${discountPercent}%)`}
                         </td>
                         <td
                           style={{
                             borderBottom: '1px solid #000000',
                             textAlign: 'right',
-                            fontWeight: 600,
+                            fontWeight: 700,
                             paddingRight: '10px',
-                            fontSize: '11px',
+                            fontSize: '12px',
                           }}
                         >
                           {formatCurrency(discountAmount)}
@@ -936,9 +955,9 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                             borderRight: '1px solid #000000',
                             borderBottom: '1px solid #000000',
                             textAlign: 'center',
-                            fontWeight: 600,
+                            fontWeight: 700,
                             padding: '2px 4px',
-                            fontSize: '11px',
+                            fontSize: '12px',
                           }}
                         >
                           Packing ({packingPercent}%)
@@ -947,9 +966,9 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                           style={{
                             borderBottom: '1px solid #000000',
                             textAlign: 'right',
-                            fontWeight: 600,
+                            fontWeight: 700,
                             paddingRight: '10px',
-                            fontSize: '11px',
+                            fontSize: '12px',
                           }}
                         >
                           {formatCurrency(packingAmount)}
@@ -962,9 +981,9 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                           style={{
                             borderRight: '1px solid #000000',
                             textAlign: 'center',
-                            fontWeight: 700,
+                            fontWeight: 800,
                             padding: '2px 4px',
-                            fontSize: '12px',
+                            fontSize: '13px',
                           }}
                         >
                           Net Amount
@@ -973,7 +992,7 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                           style={{
                             textAlign: 'right',
                             fontWeight: 800,
-                            fontSize: '14px',
+                            fontSize: '15px',
                             paddingRight: '10px',
                           }}
                         >
@@ -992,8 +1011,8 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
                 position: 'absolute',
                 right: '4px',
                 bottom: '2px',
-                fontSize: '11px',
-                fontWeight: 600,
+                fontSize: '12px',
+                fontWeight: 700,
                 color: '#000000',
               }}
             >

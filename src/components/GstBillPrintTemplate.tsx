@@ -320,8 +320,9 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
         backgroundColor: '#FFFFFF',
         color: '#000000',
         fontFamily: 'Arial, "Helvetica Neue", Helvetica, sans-serif',
+        fontWeight: 700,
         boxSizing: 'border-box',
-        fontSize: '11px',
+        fontSize: '12px',
       }}
     >
       <style>
@@ -393,7 +394,7 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
             >
               <div
                 style={{
-                  fontSize: '16px',
+                  fontSize: '17px',
                   fontWeight: 800,
                   letterSpacing: '0.04em',
                   lineHeight: 1.2,
@@ -404,7 +405,7 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
               </div>
               <div
                 style={{
-                  fontSize: '13.5px',
+                  fontSize: '14.5px',
                   fontWeight: 800,
                   letterSpacing: '0.03em',
                   lineHeight: 1.25,
@@ -416,7 +417,7 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
               </div>
               <div
                 style={{
-                  fontSize: '10.5px',
+                  fontSize: '11.5px',
                   fontWeight: 700,
                   lineHeight: 1.25,
                   marginTop: '2px',
@@ -427,7 +428,7 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
               </div>
               <div
                 style={{
-                  fontSize: '10.5px',
+                  fontSize: '11.5px',
                   fontWeight: 700,
                   lineHeight: 1.25,
                   color: '#000000',
@@ -445,7 +446,8 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
-                fontSize: '10.5px',
+                fontSize: '11.5px',
+                fontWeight: 700,
                 lineHeight: 1.45,
                 color: '#000000',
               }}
@@ -454,13 +456,13 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
                   <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                 </svg>
-                <span style={{ fontWeight: 600 }}>{companyPhones}</span>
+                <span style={{ fontWeight: 700 }}>{companyPhones}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
                   <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                 </svg>
-                <span style={{ fontWeight: 500, wordBreak: 'break-all' }}>{companyEmail}</span>
+                <span style={{ fontWeight: 700, wordBreak: 'break-all' }}>{companyEmail}</span>
               </div>
               <div style={{ marginTop: '2px', fontWeight: 700 }}>
                 GSTIN : <span>{gstinNo}</span>
@@ -485,8 +487,8 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
             <div style={{ flex: 1, textAlign: 'center' }}>
               <span
                 style={{
-                  fontSize: '13px',
-                  fontWeight: 700,
+                  fontSize: '14px',
+                  fontWeight: 800,
                   textDecoration: 'underline',
                   textUnderlineOffset: '2px',
                   letterSpacing: '0.04em',
@@ -495,7 +497,7 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                 TAX INVOICE
               </span>
             </div>
-            <div style={{ width: '80px', textAlign: 'right', fontSize: '10px', fontWeight: 700 }}>
+            <div style={{ width: '80px', textAlign: 'right', fontSize: '11px', fontWeight: 700 }}>
               {bill.invoiceCopy || copyLabel || ''}
             </div>
           </div>
@@ -506,7 +508,8 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
               display: 'flex',
               alignItems: 'stretch',
               borderBottom: '1px solid #000000',
-              fontSize: '11px',
+              fontSize: '12px',
+              fontWeight: 700,
             }}
           >
             {/* Left 63%: Customer (To) */}
@@ -524,34 +527,34 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                     border: '1px solid #000000',
                     padding: '0.5px 4px',
                     fontWeight: 700,
-                    fontSize: '11px',
+                    fontSize: '12px',
                     marginRight: '8px',
                     lineHeight: 1.1,
                   }}
                 >
                   To
                 </span>
-                <span style={{ fontWeight: 700, textTransform: 'uppercase', fontSize: '11.5px' }}>
+                <span style={{ fontWeight: 700, textTransform: 'uppercase', fontSize: '12.5px' }}>
                   {customerDisplayName || 'CASH'}
                 </span>
               </div>
               {customerAddressDisplay && (
-                <div style={{ paddingLeft: '32px', textTransform: 'capitalize' }}>
+                <div style={{ paddingLeft: '32px', textTransform: 'capitalize', fontWeight: 700 }}>
                   {customerAddressDisplay}
                 </div>
               )}
               {customerPhoneDisplay && (
-                <div style={{ paddingLeft: '32px', fontWeight: 600 }}>
+                <div style={{ paddingLeft: '32px', fontWeight: 700 }}>
                   {customerPhoneDisplay}
                 </div>
               )}
               {customerGstDisplay && (
-                <div style={{ paddingLeft: '32px' }}>
+                <div style={{ paddingLeft: '32px', fontWeight: 700 }}>
                   GSTIN : <strong>{customerGstDisplay}</strong>
                 </div>
               )}
               {customerAadharDisplay && (
-                <div style={{ paddingLeft: '32px' }}>
+                <div style={{ paddingLeft: '32px', fontWeight: 700 }}>
                   Aadhar : <strong>{customerAadharDisplay}</strong>
                 </div>
               )}
@@ -569,23 +572,29 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'flex-start', gap: '8px' }}>
-                <span style={{ fontWeight: 600 }}>Invoice No:</span>
+                <span style={{ fontWeight: 700 }}>Invoice No:</span>
                 <span style={{ fontWeight: 700 }}>{bill.billNo || '202'}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'flex-start', gap: '8px', marginTop: '2px' }}>
-                <span style={{ fontWeight: 600 }}>Date :</span>
+                <span style={{ fontWeight: 700 }}>Date :</span>
                 <span style={{ fontWeight: 700 }}>{bill.date}</span>
               </div>
+              {bill.agent && bill.agent.trim() !== '' && (
+                <div style={{ display: 'flex', justifyContent: 'flex-start', gap: '8px', marginTop: '2px' }}>
+                  <span style={{ fontWeight: 700 }}>Agent :</span>
+                  <span style={{ fontWeight: 700 }}>{bill.agent.trim()}</span>
+                </div>
+              )}
               {bill.placeOfSupply && (
                 <div style={{ display: 'flex', justifyContent: 'flex-start', gap: '8px', marginTop: '2px' }}>
-                  <span style={{ fontWeight: 600 }}>Place of Supply:</span>
-                  <span style={{ fontWeight: 600 }}>{bill.placeOfSupply}</span>
+                  <span style={{ fontWeight: 700 }}>Place of Supply:</span>
+                  <span style={{ fontWeight: 700 }}>{bill.placeOfSupply}</span>
                 </div>
               )}
               {bill.vehicleNo && (
                 <div style={{ display: 'flex', justifyContent: 'flex-start', gap: '8px', marginTop: '2px' }}>
-                  <span style={{ fontWeight: 600 }}>Vehicle No:</span>
-                  <span style={{ fontWeight: 600 }}>{bill.vehicleNo}</span>
+                  <span style={{ fontWeight: 700 }}>Vehicle No:</span>
+                  <span style={{ fontWeight: 700 }}>{bill.vehicleNo}</span>
                 </div>
               )}
             </div>
@@ -597,7 +606,8 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
               width: '100%',
               borderCollapse: 'collapse',
               borderBottom: '1px solid #000000',
-              fontSize: '11px',
+              fontSize: '12px',
+              fontWeight: 700,
               tableLayout: 'fixed',
             }}
           >
@@ -606,7 +616,7 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                 style={{
                   backgroundColor: '#FFFFFF',
                   color: '#000000',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontWeight: 700,
                   borderBottom: '1px solid #000000',
                   height: '24px',
@@ -624,15 +634,15 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
             </thead>
             <tbody>
               {products.length === 0 ? (
-                <tr style={{ height: '22px', verticalAlign: 'middle' }}>
-                  <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px' }}>1</td>
-                  <td style={{ borderRight: '1px solid #000000', padding: '2px 8px', fontWeight: 500 }}>ASSORTED CRACKERS</td>
-                  <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px' }}>3604</td>
-                  <td style={{ borderRight: '1px solid #000000', textAlign: 'right', paddingRight: '8px' }}>1</td>
-                  <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px' }}>0</td>
-                  <td style={{ borderRight: '1px solid #000000', textAlign: 'right', paddingRight: '8px' }}>2300.00</td>
-                  <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px' }}>Case</td>
-                  <td style={{ textAlign: 'right', paddingRight: '8px' }}>2300.00</td>
+                <tr style={{ height: '22px', verticalAlign: 'middle', fontWeight: 700 }}>
+                  <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px', fontWeight: 700 }}>1</td>
+                  <td style={{ borderRight: '1px solid #000000', padding: '2px 8px', fontWeight: 700 }}>ASSORTED CRACKERS</td>
+                  <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px', fontWeight: 700 }}>3604</td>
+                  <td style={{ borderRight: '1px solid #000000', textAlign: 'right', paddingRight: '8px', fontWeight: 700 }}>1</td>
+                  <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px', fontWeight: 700 }}>0</td>
+                  <td style={{ borderRight: '1px solid #000000', textAlign: 'right', paddingRight: '8px', fontWeight: 700 }}>2300.00</td>
+                  <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px', fontWeight: 700 }}>Case</td>
+                  <td style={{ textAlign: 'right', paddingRight: '8px', fontWeight: 700 }}>2300.00</td>
                 </tr>
               ) : (
                 products.map((item, idx) => {
@@ -644,11 +654,11 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                   const { name: prodName, extra: prodExtra } = splitProductParticular(item.particular);
 
                   return (
-                    <tr key={idx} style={{ height: '22px', verticalAlign: 'middle' }}>
-                      <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px', fontWeight: 500 }}>
+                    <tr key={idx} style={{ height: '22px', verticalAlign: 'middle', fontWeight: 700 }}>
+                      <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px', fontWeight: 700 }}>
                         {idx + 1}
                       </td>
-                      <td style={{ borderRight: '1px solid #000000', textAlign: 'left', padding: '2px 8px', fontWeight: 500, overflow: 'hidden', whiteSpace: 'nowrap' }}>
+                      <td style={{ borderRight: '1px solid #000000', textAlign: 'left', padding: '2px 8px', fontWeight: 700, overflow: 'hidden', whiteSpace: 'nowrap' }}>
                         {prodExtra ? (
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
                             <span>{prodName}</span>
@@ -658,22 +668,22 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                           <span>{prodName}</span>
                         )}
                       </td>
-                      <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px' }}>
+                      <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px', fontWeight: 700 }}>
                         {hsnDisplay}
                       </td>
                       <td style={{ borderRight: '1px solid #000000', textAlign: 'right', paddingRight: '8px', fontWeight: 700 }}>
                         {item.quantity}
                       </td>
-                      <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px' }}>
+                      <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px', fontWeight: 700 }}>
                         {item.pcs || '0'}
                       </td>
-                      <td style={{ borderRight: '1px solid #000000', textAlign: 'right', paddingRight: '8px', fontWeight: 600 }}>
+                      <td style={{ borderRight: '1px solid #000000', textAlign: 'right', paddingRight: '8px', fontWeight: 700 }}>
                         {formatCurrency(item.rate)}
                       </td>
-                      <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px' }}>
+                      <td style={{ borderRight: '1px solid #000000', textAlign: 'center', padding: '2px 2px', fontWeight: 700 }}>
                         {unitDisplay}
                       </td>
-                      <td style={{ textAlign: 'right', paddingRight: '8px', fontWeight: 600 }}>
+                      <td style={{ textAlign: 'right', paddingRight: '8px', fontWeight: 700 }}>
                         {formatCurrency(rowAmount)}
                       </td>
                     </tr>
@@ -703,7 +713,8 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
           style={{
             width: '100%',
             borderCollapse: 'collapse',
-            fontSize: '11px',
+            fontSize: '12px',
+            fontWeight: 700,
           }}
         >
           <tbody>
@@ -727,36 +738,36 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                   }}
                 >
                   <div>
-                    <div style={{ fontWeight: 700, marginBottom: '4px', fontSize: '11px' }}>
+                    <div style={{ fontWeight: 800, marginBottom: '4px', fontSize: '12px' }}>
                       <u>Transport Info</u>
                     </div>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '10.5px', lineHeight: 1.45 }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11.5px', fontWeight: 700, lineHeight: 1.45 }}>
                       <tbody>
                         <tr>
-                          <td style={{ width: '110px', padding: '1px 0' }}>Despatched To</td>
-                          <td style={{ padding: '1px 0' }}>: &nbsp;<strong>{despatchToDisplay}</strong></td>
+                          <td style={{ width: '110px', padding: '1px 0', fontWeight: 700 }}>Despatched To</td>
+                          <td style={{ padding: '1px 0', fontWeight: 700 }}>: &nbsp;<strong>{despatchToDisplay}</strong></td>
                         </tr>
                         <tr>
-                          <td style={{ padding: '1px 0' }}>Lorry Transport</td>
-                          <td style={{ padding: '1px 0' }}>: &nbsp;<strong>{lorryTransportDisplay}</strong></td>
+                          <td style={{ padding: '1px 0', fontWeight: 700 }}>Lorry Transport</td>
+                          <td style={{ padding: '1px 0', fontWeight: 700 }}>: &nbsp;<strong>{lorryTransportDisplay}</strong></td>
                         </tr>
                         <tr>
-                          <td style={{ padding: '1px 0' }}>LR No</td>
-                          <td style={{ padding: '1px 0' }}>: &nbsp;<strong>{lrNoDisplay}</strong></td>
+                          <td style={{ padding: '1px 0', fontWeight: 700 }}>LR No</td>
+                          <td style={{ padding: '1px 0', fontWeight: 700 }}>: &nbsp;<strong>{lrNoDisplay}</strong></td>
                         </tr>
                         <tr>
-                          <td style={{ padding: '1px 0' }}>Date</td>
-                          <td style={{ padding: '1px 0' }}>: &nbsp;<strong>{lrDateDisplay}</strong></td>
+                          <td style={{ padding: '1px 0', fontWeight: 700 }}>Date</td>
+                          <td style={{ padding: '1px 0', fontWeight: 700 }}>: &nbsp;<strong>{lrDateDisplay}</strong></td>
                         </tr>
                         <tr>
-                          <td style={{ padding: '1px 0' }}>Total Cases</td>
-                          <td style={{ padding: '1px 0' }}>: &nbsp;<strong>{totalCasesDisplay}</strong></td>
+                          <td style={{ padding: '1px 0', fontWeight: 700 }}>Total Cases</td>
+                          <td style={{ padding: '1px 0', fontWeight: 700 }}>: &nbsp;<strong>{totalCasesDisplay}</strong></td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
 
-                  <div style={{ marginTop: '8px', paddingTop: '4px', fontSize: '11px' }}>
+                  <div style={{ marginTop: '8px', paddingTop: '4px', fontSize: '12px', fontWeight: 700 }}>
                     Rupees : &nbsp;<strong>{wordsClean}</strong>
                   </div>
                 </div>
@@ -770,57 +781,57 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                   verticalAlign: 'top',
                 }}
               >
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', fontWeight: 700 }}>
                   <tbody>
                     <tr style={{ height: '22px' }}>
-                      <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', width: '55%', fontWeight: 600 }}>
+                      <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', width: '55%', fontWeight: 700 }}>
                         Sub Total
                       </td>
-                      <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', width: '45%', fontWeight: 600 }}>
+                      <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', width: '45%', fontWeight: 700 }}>
                         {formatCurrency(subtotal)}
                       </td>
                     </tr>
                     {discountAmount > 0 && (
                       <tr style={{ height: '22px' }}>
-                        <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', fontWeight: 600 }}>
+                        <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', fontWeight: 700 }}>
                           Less : Discount ({discountPercent}%)
                         </td>
-                        <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', fontWeight: 600 }}>
+                        <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', fontWeight: 700 }}>
                           {formatCurrency(discountAmount)}
                         </td>
                       </tr>
                     )}
                     {packingAmount > 0 && (
                       <tr style={{ height: '22px' }}>
-                        <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', fontWeight: 600 }}>
+                        <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', fontWeight: 700 }}>
                           ADD : P &amp; F ({packingPercent}%)
                         </td>
-                        <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', fontWeight: 600 }}>
+                        <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', fontWeight: 700 }}>
                           {formatCurrency(packingAmount)}
                         </td>
                       </tr>
                     )}
                     <tr style={{ height: '22px' }}>
-                      <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', fontWeight: 600 }}>
+                      <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', fontWeight: 700 }}>
                         CGST - {cgstPct}%
                       </td>
-                      <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', fontWeight: 600 }}>
+                      <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', fontWeight: 700 }}>
                         {formatCurrency(cgstAmt)}
                       </td>
                     </tr>
                     <tr style={{ height: '22px' }}>
-                      <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', fontWeight: 600 }}>
+                      <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', fontWeight: 700 }}>
                         SGST - {sgstPct}%
                       </td>
-                      <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', fontWeight: 600 }}>
+                      <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', fontWeight: 700 }}>
                         {formatCurrency(sgstAmt)}
                       </td>
                     </tr>
                     <tr style={{ height: '22px' }}>
-                      <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', fontWeight: 600 }}>
+                      <td style={{ padding: '2px 8px', borderBottom: '1px solid #000000', borderRight: '1px solid #000000', fontWeight: 700 }}>
                         IGST - {igstPct}%
                       </td>
-                      <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', fontWeight: 600 }}>
+                      <td style={{ padding: '2px 8px', textAlign: 'right', borderBottom: '1px solid #000000', fontWeight: 700 }}>
                         {formatCurrency(igstAmt)}
                       </td>
                     </tr>
@@ -830,8 +841,8 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                           padding: '3px 8px',
                           borderBottom: '1px solid #000000',
                           borderRight: '1px solid #000000',
-                          fontWeight: 700,
-                          fontSize: '12px',
+                          fontWeight: 800,
+                          fontSize: '13px',
                         }}
                       >
                         Net Amount
@@ -842,7 +853,7 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
                           textAlign: 'right',
                           borderBottom: '1px solid #000000',
                           fontWeight: 800,
-                          fontSize: '14px',
+                          fontSize: '15px',
                         }}
                       >
                         {formatCurrency(grandTotalNum)}
@@ -853,7 +864,7 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
 
                 {/* For Company Name & Signature space */}
                 <div style={{ padding: '4px 8px', textAlign: 'center' }}>
-                  <div style={{ fontSize: '10.5px', fontWeight: 600, textTransform: 'none' }}>
+                  <div style={{ fontSize: '11.5px', fontWeight: 700, textTransform: 'none' }}>
                     For {companyNameLine1}
                   </div>
                   <div style={{ height: '32px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>

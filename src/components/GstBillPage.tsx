@@ -2177,25 +2177,16 @@ export const GstBillPage: FC = () => {
                 filterOptions={(options, state) => {
                   const input = state.inputValue.toLowerCase().trim();
                   if (!input) return options;
-                  const cleanInput = input.replace(/^#+/, '').trim();
-                  const digits = cleanInput.replace(/\D/g, '');
                   return options.filter((opt) => {
                     const cleanName = opt.name.toLowerCase().trim();
                     const strippedName = cleanName.replace(/^[^a-z0-9]+/i, '');
-                    const matchName = cleanName.startsWith(input) || strippedName.startsWith(input) || cleanName.startsWith(cleanInput);
-                    const slStr = opt.slNo !== undefined && opt.slNo !== null ? String(opt.slNo).trim().toLowerCase() : '';
-                    const codeStr = opt.code ? String(opt.code).trim().toLowerCase() : '';
-                    const skuStr = opt.sku ? String(opt.sku).trim().toLowerCase() : '';
-                    const matchSlNo = slStr ? (slStr.startsWith(cleanInput) || (digits ? slStr.startsWith(digits) : false)) : false;
-                    const matchCode = codeStr ? (codeStr.startsWith(cleanInput) || (digits ? codeStr.startsWith(digits) : false)) : false;
-                    const matchSku = skuStr ? skuStr.startsWith(cleanInput) : false;
-                    return matchName || matchCode || matchSlNo || matchSku;
+                    return cleanName.startsWith(input) || strippedName.startsWith(input);
                   });
                 }}
                 getOptionDisabled={(opt) => Boolean(opt.isOutOfStock || (typeof opt.qty === 'number' && opt.qty <= 0))}
                 getOptionLabel={(opt) => {
                   const isOut = Boolean(opt.isOutOfStock || (typeof opt.qty === 'number' && opt.qty <= 0));
-                  return `${opt.code ? `[#${opt.code}] ` : ''}${opt.name} - ₹${opt.rate || 0}${isOut ? ' [OUT OF STOCK - CANNOT BILL]' : ''}`;
+                  return `${opt.name} - ₹${opt.rate || 0}${isOut ? ' [OUT OF STOCK - CANNOT BILL]' : ''}`;
                 }}
                 renderOption={(props, opt) => {
                   const isOut = Boolean(opt.isOutOfStock || (typeof opt.qty === 'number' && opt.qty <= 0));
@@ -2213,7 +2204,7 @@ export const GstBillPage: FC = () => {
                       }}
                     >
                       <span style={{ color: isOut ? '#DC2626' : 'inherit', textDecoration: isOut ? 'line-through' : 'none' }}>
-                        {opt.code ? `[#${opt.code}] ` : ''}{opt.name} - ₹{opt.rate || 0}
+                        {opt.name} - ₹{opt.rate || 0}
                       </span>
                       {isOut && (
                         <span style={{ fontSize: '10px', color: '#B91C1C', fontWeight: 800, backgroundColor: '#FEE2E2', border: '1px solid #FCA5A5', padding: '1px 6px', borderRadius: '3px', marginLeft: '6px' }}>

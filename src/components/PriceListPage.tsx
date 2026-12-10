@@ -1185,12 +1185,12 @@ export const PriceListPage: FC = () => {
       .map(
         (item, idx) => `
       <tr>
-        <td style="text-align: center; border: 1px solid #B0C4DE; padding: 4px 6px;">${item.slNo || idx + 1}</td>
-        <td style="border: 1px solid #B0C4DE; padding: 4px 8px; font-weight: 600;">${item.itemName}</td>
-        <td style="border: 1px solid #B0C4DE; padding: 4px 6px; color: #475569;">${item.category || 'General'}</td>
-        <td style="text-align: center; border: 1px solid #B0C4DE; padding: 4px 6px;">${item.unit || 'Box'}</td>
-        <td style="text-align: right; border: 1px solid #B0C4DE; padding: 4px 6px; color: #64748B;">₹${Number(item.mrp || 0).toFixed(2)}</td>
-        <td style="text-align: center; border: 1px solid #B0C4DE; padding: 4px 6px;">${item.discountPercent ? `${item.discountPercent}%` : '—'}</td>
+        <td style="text-align: center; border: 1px solid #B0C4DE; padding: 4px 6px; font-weight: 700;">${item.slNo || idx + 1}</td>
+        <td style="border: 1px solid #B0C4DE; padding: 4px 8px; font-weight: 700;">${item.itemName}</td>
+        <td style="border: 1px solid #B0C4DE; padding: 4px 6px; color: #475569; font-weight: 700;">${item.category || 'General'}</td>
+        <td style="text-align: center; border: 1px solid #B0C4DE; padding: 4px 6px; font-weight: 700;">${item.unit || 'Box'}</td>
+        <td style="text-align: right; border: 1px solid #B0C4DE; padding: 4px 6px; color: #64748B; font-weight: 700;">₹${Number(item.mrp || 0).toFixed(2)}</td>
+        <td style="text-align: center; border: 1px solid #B0C4DE; padding: 4px 6px; font-weight: 700;">${item.discountPercent ? `${item.discountPercent}%` : '—'}</td>
         <td style="text-align: right; border: 1px solid #B0C4DE; padding: 4px 8px; font-weight: 700; color: #741748;">₹${Number(item.rate || 0).toFixed(2)}</td>
       </tr>
     `
@@ -1203,12 +1203,12 @@ export const PriceListPage: FC = () => {
       <head>
         <title>${compName} - Price List</title>
         <style>
-          body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 15px; color: #0F172A; font-size: 12px; }
+          body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 15px; color: #0F172A; font-size: 13px; font-weight: 700; }
           .header { text-align: center; border-bottom: 2px solid #741748; padding-bottom: 8px; margin-bottom: 12px; }
-          .title { font-size: 20px; font-weight: bold; color: #741748; margin: 0; }
-          .subtitle { font-size: 11px; color: #475569; font-weight: bold; text-transform: uppercase; margin-top: 3px; }
-          .meta { display: flex; justify-content: space-between; font-size: 11px; color: #475569; margin-bottom: 10px; }
-          table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+          .title { font-size: 21px; font-weight: bold; color: #741748; margin: 0; }
+          .subtitle { font-size: 12px; color: #475569; font-weight: bold; text-transform: uppercase; margin-top: 3px; }
+          .meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; color: #475569; margin-bottom: 10px; }
+          table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-weight: bold; }
           th { background-color: #DCE7F5; color: #0F172A; font-weight: bold; border: 1px solid #B0C4DE; padding: 6px 8px; text-align: left; }
           th.center, td.center { text-align: center; }
           th.right, td.right { text-align: right; }

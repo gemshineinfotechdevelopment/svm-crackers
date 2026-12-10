@@ -100,7 +100,8 @@ export const generateBillHtml = (bill: BillPrintData): string => {
 
   let discountPercent = '0';
   let discountAmount = 0;
-  if (bill.discountPercent !== undefined && bill.discountPercent !== null && bill.discountPercent !== '') {
+  let isFlatDiscount = false;
+  if (bill.discountPercent !== undefined && bill.discountPercent !== null && String(bill.discountPercent).trim() !== '' && (parseFloat(String(bill.discountPercent)) || 0) > 0) {
     const dPct = parseFloat(String(bill.discountPercent)) || 0;
     discountPercent = Number.isInteger(dPct) ? String(dPct) : dPct.toFixed(2);
     discountAmount = (subtotal * dPct) / 100;
@@ -112,6 +113,7 @@ export const generateBillHtml = (bill: BillPrintData): string => {
       discountAmount = (subtotal * dVal) / 100;
     } else {
       discountAmount = dVal;
+      isFlatDiscount = dVal > 0 && rawDisc.startsWith('₹');
       const pct = subtotal > 0 ? (discountAmount / subtotal) * 100 : 0;
       discountPercent = Number.isInteger(pct) ? String(pct) : pct.toFixed(0);
     }
@@ -172,18 +174,18 @@ export const generateBillHtml = (bill: BillPrintData): string => {
             : `<span>${prodName}</span>`;
 
           return `
-            <tr style="height: 22px; vertical-align: middle;">
-              <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 500;">${rowSNo}</td>
-              <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 600;">${codeDisplay}</td>
-              <td style="border-right: 1px solid #000000; text-align: left; padding: 2px 8px; font-weight: 500; overflow: hidden; white-space: nowrap;">${prodDisplayHtml}</td>
+            <tr style="height: 22px; vertical-align: middle; font-weight: 700;">
+              <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 700;">${rowSNo}</td>
+              <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 700;">${codeDisplay}</td>
+              <td style="border-right: 1px solid #000000; text-align: left; padding: 2px 8px; font-weight: 700; overflow: hidden; white-space: nowrap;">${prodDisplayHtml}</td>
               <td style="border-right: 1px solid #000000; text-align: right; padding-right: 10px; font-weight: 700;">${item.quantity}</td>
               <td style="border-right: 1px solid #000000; padding: 2px 0;">
                 <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
-                  <span style="width: 48%; text-align: right; padding-right: 4px; font-weight: 600;">${rate}</span>
-                  <span style="width: 52%; text-align: left; padding-left: 4px; font-weight: 600;">/ ${content}</span>
+                  <span style="width: 48%; text-align: right; padding-right: 4px; font-weight: 700;">${rate}</span>
+                  <span style="width: 52%; text-align: left; padding-left: 4px; font-weight: 700;">/ ${content}</span>
                 </div>
               </td>
-              <td style="text-align: right; padding-right: 10px; font-weight: 600;">${formatCurrency(rowAmount)}</td>
+              <td style="text-align: right; padding-right: 10px; font-weight: 700;">${formatCurrency(rowAmount)}</td>
             </tr>
           `;
         })
@@ -207,34 +209,34 @@ export const generateBillHtml = (bill: BillPrintData): string => {
         ? `
           <tr style="height: 24px; border-top: 1px solid #000000;">
             <td colspan="4" rowspan="4" style="border-right: 1px solid #000000;">&nbsp;</td>
-            <td style="border-right: 1px solid #000000; border-bottom: 1px solid #000000; text-align: center; font-weight: 600; padding: 2px 4px; fontSize: 11px;">
+            <td style="border-right: 1px solid #000000; border-bottom: 1px solid #000000; text-align: center; font-weight: 700; padding: 2px 4px; font-size: 12px;">
               Sub Total
             </td>
-            <td style="border-bottom: 1px solid #000000; text-align: right; font-weight: 600; padding-right: 10px; fontSize: 11px;">
+            <td style="border-bottom: 1px solid #000000; text-align: right; font-weight: 700; padding-right: 10px; font-size: 12px;">
               ${formatCurrency(subtotal)}
             </td>
           </tr>
           <tr style="height: 24px;">
-            <td style="border-right: 1px solid #000000; border-bottom: 1px solid #000000; text-align: center; font-weight: 600; padding: 2px 4px; fontSize: 11px;">
-              Discount (${discountPercent}%)
+            <td style="border-right: 1px solid #000000; border-bottom: 1px solid #000000; text-align: center; font-weight: 700; padding: 2px 4px; font-size: 12px;">
+              ${isFlatDiscount ? 'Discount' : `Discount (${discountPercent}%)`}
             </td>
-            <td style="border-bottom: 1px solid #000000; text-align: right; font-weight: 600; padding-right: 10px; fontSize: 11px;">
+            <td style="border-bottom: 1px solid #000000; text-align: right; font-weight: 700; padding-right: 10px; font-size: 12px;">
               ${formatCurrency(discountAmount)}
             </td>
           </tr>
           <tr style="height: 24px;">
-            <td style="border-right: 1px solid #000000; border-bottom: 1px solid #000000; text-align: center; font-weight: 600; padding: 2px 4px; fontSize: 11px;">
+            <td style="border-right: 1px solid #000000; border-bottom: 1px solid #000000; text-align: center; font-weight: 700; padding: 2px 4px; font-size: 12px;">
               Packing (${packingPercent}%)
             </td>
-            <td style="border-bottom: 1px solid #000000; text-align: right; font-weight: 600; padding-right: 10px; fontSize: 11px;">
+            <td style="border-bottom: 1px solid #000000; text-align: right; font-weight: 700; padding-right: 10px; font-size: 12px;">
               ${formatCurrency(packingAmount)}
             </td>
           </tr>
           <tr style="height: 26px;">
-            <td style="border-right: 1px solid #000000; text-align: center; font-weight: 700; padding: 2px 4px; font-size: 12px;">
+            <td style="border-right: 1px solid #000000; text-align: center; font-weight: 800; padding: 2px 4px; font-size: 13px;">
               Net Amount
             </td>
-            <td style="text-align: right; font-weight: 800; font-size: 14px; padding-right: 10px;">
+            <td style="text-align: right; font-weight: 800; font-size: 15px; padding-right: 10px;">
               ${formatCurrency(grandTotalNum)}
             </td>
           </tr>
@@ -245,47 +247,48 @@ export const generateBillHtml = (bill: BillPrintData): string => {
         ? `
           <div style="display: flex; align-items: stretch; border-bottom: 1px solid #000000; min-height: 76px;">
             <div style="width: 70%; border-right: 1px solid #000000; text-align: center; padding: 6px 8px; display: flex; flex-direction: column; justify-content: center;">
-              <div style="font-size: 16px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.2; color: #000000;">${companyNameLine1}</div>
-              <div style="font-size: 13.5px; font-weight: 800; letter-spacing: 0.03em; line-height: 1.25; margin-top: 1px; color: #000000;">${companySubtitle}</div>
-              <div style="font-size: 10.5px; font-weight: 700; line-height: 1.25; margin-top: 2px; color: #000000;">${companyAddressLine1}</div>
-              <div style="font-size: 10.5px; font-weight: 700; line-height: 1.25; color: #000000;">${companyAddressLine2}</div>
+              <div style="font-size: 17px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.2; color: #000000;">${companyNameLine1}</div>
+              <div style="font-size: 14.5px; font-weight: 800; letter-spacing: 0.03em; line-height: 1.25; margin-top: 1px; color: #000000;">${companySubtitle}</div>
+              <div style="font-size: 11.5px; font-weight: 700; line-height: 1.25; margin-top: 2px; color: #000000;">${companyAddressLine1}</div>
+              <div style="font-size: 11.5px; font-weight: 700; line-height: 1.25; color: #000000;">${companyAddressLine2}</div>
             </div>
-            <div style="width: 30%; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; font-size: 10.5px; line-height: 1.45; color: #000000;">
+            <div style="width: 30%; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; font-size: 11.5px; font-weight: 700; line-height: 1.45; color: #000000;">
               <div style="display: flex; align-items: center; gap: 6px;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
                   <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                 </svg>
-                <span style="font-weight: 600;">${companyPhones}</span>
+                <span style="font-weight: 700;">${companyPhones}</span>
               </div>
               <div style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
                   <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                 </svg>
-                <span style="font-weight: 500; word-break: break-all;">${companyEmail}</span>
+                <span style="font-weight: 700; word-break: break-all;">${companyEmail}</span>
               </div>
             </div>
           </div>
           <div style="border-bottom: 1px solid #000000; text-align: center; padding: 2px 0;">
-            <span style="font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; letter-spacing: 0.04em;">${invoiceTitle}</span>
+            <span style="font-size: 14px; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; letter-spacing: 0.04em;">${invoiceTitle}</span>
           </div>
-          <div style="display: flex; align-items: stretch; border-bottom: 1px solid #000000; font-size: 11px;">
+          <div style="display: flex; align-items: stretch; border-bottom: 1px solid #000000; font-size: 12px; font-weight: 700;">
             <div style="width: 65%; border-right: 1px solid #000000; padding: 4px 8px; line-height: 1.35;">
               <div style="display: flex; align-items: center;">
-                <span style="border: 1px solid #000000; padding: 0.5px 4px; font-weight: 700; font-size: 11px; margin-right: 8px; line-height: 1.1;">To</span>
-                <span style="font-weight: 700; text-transform: uppercase; font-size: 11.5px;">${bill.customerName || 'CASH'}</span>
+                <span style="border: 1px solid #000000; padding: 0.5px 4px; font-weight: 700; font-size: 12px; margin-right: 8px; line-height: 1.1;">To</span>
+                <span style="font-weight: 700; text-transform: uppercase; font-size: 12.5px;">${bill.customerName || 'CASH'}</span>
               </div>
-              ${(bill.customerAddress || bill.customerCity) ? `<div style="padding-left: 32px; text-transform: capitalize;">${bill.customerAddress || bill.customerCity}</div>` : ''}
-              ${bill.customerPhone ? `<div style="padding-left: 32px; font-weight: 600;">${bill.customerPhone}</div>` : ''}
+              ${(bill.customerAddress || bill.customerCity) ? `<div style="padding-left: 32px; text-transform: capitalize; font-weight: 700;">${bill.customerAddress || bill.customerCity}</div>` : ''}
+              ${bill.customerPhone ? `<div style="padding-left: 32px; font-weight: 700;">${bill.customerPhone}</div>` : ''}
             </div>
             <div style="width: 35%; padding: 4px 12px; line-height: 1.45; display: flex; flex-direction: column; justify-content: center;">
               <div style="display: flex; justify-content: flex-start; gap: 8px;">
-                <span style="font-weight: 600;">Estimate No:</span>
+                <span style="font-weight: 700;">Estimate No:</span>
                 <span style="font-weight: 700;">${bill.billNo || '1'}</span>
               </div>
               <div style="display: flex; justify-content: flex-start; gap: 8px; margin-top: 2px;">
-                <span style="font-weight: 600;">Date :</span>
+                <span style="font-weight: 700;">Date :</span>
                 <span style="font-weight: 700;">${formattedDate}</span>
               </div>
+              ${bill.agent && bill.agent.trim() !== '' ? `<div style="display: flex; justify-content: flex-start; gap: 8px; margin-top: 2px;"><span style="font-weight: 700;">Agent :</span><span style="font-weight: 700;">${bill.agent.trim()}</span></div>` : ''}
             </div>
           </div>
         `
@@ -295,7 +298,7 @@ export const generateBillHtml = (bill: BillPrintData): string => {
         <div class="svm-page-wrapper" style="position: relative; box-sizing: border-box; margin-bottom: ${pageIdx < pages.length - 1 ? '32px' : '0'}; padding-bottom: 22px;">
           <div style="border: 1px solid #000000; box-sizing: border-box; background-color: #FFFFFF;">
             ${headerHtml}
-            <table style="width: 100%; border-collapse: collapse; font-size: 11px; background-color: #FFFFFF; table-layout: fixed;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 12px; font-weight: 700; background-color: #FFFFFF; table-layout: fixed;">
               <thead>
                 <tr style="border-bottom: 1px solid #000000; height: 24px; background-color: #FFFFFF; color: #000000;">
                   <th style="width: 6%; border-right: 1px solid #000000; text-align: center; padding: 3px 2px; font-weight: 700;">S.No.</th>
@@ -313,7 +316,7 @@ export const generateBillHtml = (bill: BillPrintData): string => {
               </tbody>
             </table>
           </div>
-          <div style="position: absolute; right: 4px; bottom: 2px; font-size: 11px; font-weight: 600; color: #000000;">
+          <div style="position: absolute; right: 4px; bottom: 2px; font-size: 12px; font-weight: 700; color: #000000;">
             ${pageNumber}
           </div>
         </div>
@@ -335,6 +338,7 @@ export const generateBillHtml = (bill: BillPrintData): string => {
     }
     body {
       font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      font-weight: 700;
       background-color: #FFFFFF;
       color: #000000;
       margin: 0;
@@ -544,15 +548,15 @@ export const generateGstBillHtml = (bill: GstBillPrintData, copiesCount: number 
 
   const productRowsHtml = products.length === 0
     ? `
-      <tr style="height: 22px; vertical-align: middle;">
-        <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px;">1</td>
-        <td style="border-right: 1px solid #000000; padding: 2px 8px; font-weight: 500;">ASSORTED CRACKERS</td>
-        <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px;">3604</td>
-        <td style="border-right: 1px solid #000000; text-align: right; padding-right: 8px;">1</td>
-        <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px;">0</td>
-        <td style="border-right: 1px solid #000000; text-align: right; padding-right: 8px;">2300.00</td>
-        <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px;">Case</td>
-        <td style="text-align: right; padding-right: 8px;">2300.00</td>
+      <tr style="height: 22px; vertical-align: middle; font-weight: 700;">
+        <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 700;">1</td>
+        <td style="border-right: 1px solid #000000; padding: 2px 8px; font-weight: 700;">ASSORTED CRACKERS</td>
+        <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 700;">3604</td>
+        <td style="border-right: 1px solid #000000; text-align: right; padding-right: 8px; font-weight: 700;">1</td>
+        <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 700;">0</td>
+        <td style="border-right: 1px solid #000000; text-align: right; padding-right: 8px; font-weight: 700;">2300.00</td>
+        <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 700;">Case</td>
+        <td style="text-align: right; padding-right: 8px; font-weight: 700;">2300.00</td>
       </tr>
     `
     : products.map((item, idx) => {
@@ -568,29 +572,29 @@ export const generateGstBillHtml = (bill: GstBillPrintData, copiesCount: number 
         : `<span>${prodName}</span>`;
 
       return `
-        <tr style="height: 22px; vertical-align: middle;">
-          <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 500;">
+        <tr style="height: 22px; vertical-align: middle; font-weight: 700;">
+          <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 700;">
             ${idx + 1}
           </td>
-          <td style="border-right: 1px solid #000000; text-align: left; padding: 2px 8px; font-weight: 500; overflow: hidden; white-space: nowrap;">
+          <td style="border-right: 1px solid #000000; text-align: left; padding: 2px 8px; font-weight: 700; overflow: hidden; white-space: nowrap;">
             ${prodDisplayHtml}
           </td>
-          <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px;">
+          <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 700;">
             ${hsnDisplay}
           </td>
           <td style="border-right: 1px solid #000000; text-align: right; padding-right: 8px; font-weight: 700;">
             ${item.quantity}
           </td>
-          <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px;">
+          <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 700;">
             ${(item as any).pcs || '0'}
           </td>
-          <td style="border-right: 1px solid #000000; text-align: right; padding-right: 8px; font-weight: 600;">
+          <td style="border-right: 1px solid #000000; text-align: right; padding-right: 8px; font-weight: 700;">
             ${formatCur(item.rate)}
           </td>
-          <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px;">
+          <td style="border-right: 1px solid #000000; text-align: center; padding: 2px 2px; font-weight: 700;">
             ${unitDisplay}
           </td>
-          <td style="text-align: right; padding-right: 8px; font-weight: 600;">
+          <td style="text-align: right; padding-right: 8px; font-weight: 700;">
             ${formatCur(rowAmount)}
           </td>
         </tr>
@@ -598,39 +602,39 @@ export const generateGstBillHtml = (bill: GstBillPrintData, copiesCount: number 
     }).join('');
 
   const renderSingleInvoice = (copyName: string) => `
-    <div class="gst-page-wrapper" style="border: 1px solid #000000; box-sizing: border-box; background-color: #FFFFFF; width: 100%; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 24px;">
+    <div class="gst-page-wrapper" style="border: 1px solid #000000; box-sizing: border-box; background-color: #FFFFFF; width: 100%; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 24px; font-size: 12px; font-weight: 700;">
       <div>
         <!-- Row 1: Company Header (Left 68%) | Contact & GSTIN / LIC (Right 32%) -->
         <div style="display: flex; align-items: stretch; border-bottom: 1px solid #000000; min-height: 76px;">
           <!-- Left 68%: Company Details -->
           <div style="width: 68%; border-right: 1px solid #000000; text-align: center; padding: 6px 8px; display: flex; flex-direction: column; justify-content: center;">
-            <div style="font-size: 16px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.2; color: #000000;">
+            <div style="font-size: 17px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.2; color: #000000;">
               ${companyNameLine1}
             </div>
-            <div style="font-size: 13.5px; font-weight: 800; letter-spacing: 0.03em; line-height: 1.25; margin-top: 1px; color: #000000;">
+            <div style="font-size: 14.5px; font-weight: 800; letter-spacing: 0.03em; line-height: 1.25; margin-top: 1px; color: #000000;">
               ${companySubtitle}
             </div>
-            <div style="font-size: 10.5px; font-weight: 700; line-height: 1.25; margin-top: 2px; color: #000000;">
+            <div style="font-size: 11.5px; font-weight: 700; line-height: 1.25; margin-top: 2px; color: #000000;">
               ${companyAddressLine1}
             </div>
-            <div style="font-size: 10.5px; font-weight: 700; line-height: 1.25; color: #000000;">
+            <div style="font-size: 11.5px; font-weight: 700; line-height: 1.25; color: #000000;">
               ${companyAddressLine2}
             </div>
           </div>
 
           <!-- Right 32%: Contact, GSTIN, LIC NO -->
-          <div style="width: 32%; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; font-size: 10.5px; line-height: 1.45; color: #000000;">
+          <div style="width: 32%; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; font-size: 11.5px; font-weight: 700; line-height: 1.45; color: #000000;">
             <div style="display: flex; align-items: center; gap: 6px;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
                 <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
               </svg>
-              <span style="font-weight: 600;">${companyPhones}</span>
+              <span style="font-weight: 700;">${companyPhones}</span>
             </div>
             <div style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
                 <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
               </svg>
-              <span style="font-weight: 500; word-break: break-all;">${companyEmail}</span>
+              <span style="font-weight: 700; word-break: break-all;">${companyEmail}</span>
             </div>
             <div style="marginTop: 2px; font-weight: 700;">
               GSTIN : <span>${gstinNo}</span>
@@ -645,52 +649,53 @@ export const generateGstBillHtml = (bill: GstBillPrintData, copiesCount: number 
         <div style="border-bottom: 1px solid #000000; display: flex; justify-content: space-between; align-items: center; padding: 2px 8px;">
           <div style="width: 80px;"></div>
           <div style="flex: 1; text-align: center;">
-            <span style="font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; letter-spacing: 0.04em;">
+            <span style="font-size: 14px; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; letter-spacing: 0.04em;">
               TAX INVOICE
             </span>
           </div>
-          <div style="width: 80px; text-align: right; font-size: 10px; font-weight: 700;">
+          <div style="width: 80px; text-align: right; font-size: 11px; font-weight: 700;">
             ${copiesCount > 1 ? copyName : ''}
           </div>
         </div>
 
         <!-- Row 3: Customer (To) (Left 63%) | Invoice No & Date (Right 37%) -->
-        <div style="display: flex; align-items: stretch; border-bottom: 1px solid #000000; font-size: 11px;">
+        <div style="display: flex; align-items: stretch; border-bottom: 1px solid #000000; font-size: 12px; font-weight: 700;">
           <!-- Left 63%: Customer (To) -->
           <div style="width: 63%; border-right: 1px solid #000000; padding: 4px 8px; line-height: 1.35;">
             <div style="display: flex; align-items: center;">
-              <span style="border: 1px solid #000000; padding: 0.5px 4px; font-weight: 700; font-size: 11px; margin-right: 8px; line-height: 1.1;">
+              <span style="border: 1px solid #000000; padding: 0.5px 4px; font-weight: 700; font-size: 12px; margin-right: 8px; line-height: 1.1;">
                 To
               </span>
-              <span style="font-weight: 700; text-transform: uppercase; font-size: 11.5px;">
+              <span style="font-weight: 700; text-transform: uppercase; font-size: 12.5px;">
                 ${customerDisplayName || 'CASH'}
               </span>
             </div>
-            ${customerAddressDisplay ? `<div style="padding-left: 32px; text-transform: capitalize;">${customerAddressDisplay}</div>` : ''}
-            ${customerPhoneDisplay ? `<div style="padding-left: 32px; font-weight: 600;">${customerPhoneDisplay}</div>` : ''}
-            ${customerGstDisplay ? `<div style="padding-left: 32px;">GSTIN : <strong>${customerGstDisplay}</strong></div>` : ''}
-            ${customerAadharDisplay ? `<div style="padding-left: 32px;">Aadhar : <strong>${customerAadharDisplay}</strong></div>` : ''}
+            ${customerAddressDisplay ? `<div style="padding-left: 32px; text-transform: capitalize; font-weight: 700;">${customerAddressDisplay}</div>` : ''}
+            ${customerPhoneDisplay ? `<div style="padding-left: 32px; font-weight: 700;">${customerPhoneDisplay}</div>` : ''}
+            ${customerGstDisplay ? `<div style="padding-left: 32px; font-weight: 700;">GSTIN : <strong>${customerGstDisplay}</strong></div>` : ''}
+            ${customerAadharDisplay ? `<div style="padding-left: 32px; font-weight: 700;">Aadhar : <strong>${customerAadharDisplay}</strong></div>` : ''}
           </div>
 
           <!-- Right 37%: Invoice No & Date -->
           <div style="width: 37%; padding: 4px 12px; line-height: 1.45; display: flex; flex-direction: column; justify-content: center;">
             <div style="display: flex; justify-content: flex-start; gap: 8px;">
-              <span style="font-weight: 600;">Invoice No:</span>
+              <span style="font-weight: 700;">Invoice No:</span>
               <span style="font-weight: 700;">${bill.billNo || '202'}</span>
             </div>
             <div style="display: flex; justify-content: flex-start; gap: 8px; margin-top: 2px;">
-              <span style="font-weight: 600;">Date :</span>
+              <span style="font-weight: 700;">Date :</span>
               <span style="font-weight: 700;">${bill.date}</span>
             </div>
-            ${bill.placeOfSupply ? `<div style="display: flex; justify-content: flex-start; gap: 8px; margin-top: 2px;"><span style="font-weight: 600;">Place of Supply:</span><span>${bill.placeOfSupply}</span></div>` : ''}
-            ${bill.vehicleNo ? `<div style="display: flex; justify-content: flex-start; gap: 8px; margin-top: 2px;"><span style="font-weight: 600;">Vehicle No:</span><span>${bill.vehicleNo}</span></div>` : ''}
+            ${bill.agent && bill.agent.trim() !== '' ? `<div style="display: flex; justify-content: flex-start; gap: 8px; margin-top: 2px;"><span style="font-weight: 700;">Agent :</span><span style="font-weight: 700;">${bill.agent.trim()}</span></div>` : ''}
+            ${bill.placeOfSupply ? `<div style="display: flex; justify-content: flex-start; gap: 8px; margin-top: 2px;"><span style="font-weight: 700;">Place of Supply:</span><span style="font-weight: 700;">${bill.placeOfSupply}</span></div>` : ''}
+            ${bill.vehicleNo ? `<div style="display: flex; justify-content: flex-start; gap: 8px; margin-top: 2px;"><span style="font-weight: 700;">Vehicle No:</span><span style="font-weight: 700;">${bill.vehicleNo}</span></div>` : ''}
           </div>
         </div>
 
         <!-- Row 4: Products Table -->
-        <table style="width: 100%; border-collapse: collapse; border-bottom: 1px solid #000000; font-size: 11px; table-layout: fixed;">
+        <table style="width: 100%; border-collapse: collapse; border-bottom: 1px solid #000000; font-size: 12px; font-weight: 700; table-layout: fixed;">
           <thead>
-            <tr style="background-color: #FFFFFF; color: #000000; font-size: 11px; font-weight: 700; border-bottom: 1px solid #000000; height: 24px;">
+            <tr style="background-color: #FFFFFF; color: #000000; font-size: 12px; font-weight: 700; border-bottom: 1px solid #000000; height: 24px;">
               <th style="width: 6%; border-right: 1px solid #000000; text-align: center; padding: 3px 2px;">S.No.</th>
               <th style="width: 38%; border-right: 1px solid #000000; text-align: center; padding: 3px 8px;">Particulars</th>
               <th style="width: 9%; border-right: 1px solid #000000; text-align: center; padding: 3px 2px;">HSN</th>
@@ -720,43 +725,43 @@ export const generateGstBillHtml = (bill: GstBillPrintData, copiesCount: number 
       </div>
 
       <!-- Row 5: Bottom Section: Transport Info (Left 63%) | Totals & Signatory (Right 37%) -->
-      <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 12px; font-weight: 700;">
         <tbody>
           <tr>
             <!-- Left Column: Transport Info & Amount in Words -->
             <td style="width: 63%; border-right: 1px solid #000000; padding: 6px 8px; vertical-align: top;">
               <div style="display: flex; flex-direction: column; justify-content: space-between; min-height: 130px; height: 100%;">
                 <div>
-                  <div style="font-weight: 700; margin-bottom: 4px; font-size: 11px;">
+                  <div style="font-weight: 800; margin-bottom: 4px; font-size: 12px;">
                     <u>Transport Info</u>
                   </div>
-                  <table style="width: 100%; border-collapse: collapse; font-size: 10.5px; line-height: 1.45;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 11.5px; font-weight: 700; line-height: 1.45;">
                     <tbody>
                       <tr>
-                        <td style="width: 110px; padding: 1px 0;">Despatched To</td>
-                        <td style="padding: 1px 0;">: &nbsp;<strong>${despatchToDisplay}</strong></td>
+                        <td style="width: 110px; padding: 1px 0; font-weight: 700;">Despatched To</td>
+                        <td style="padding: 1px 0; font-weight: 700;">: &nbsp;<strong>${despatchToDisplay}</strong></td>
                       </tr>
                       <tr>
-                        <td style="padding: 1px 0;">Lorry Transport</td>
-                        <td style="padding: 1px 0;">: &nbsp;<strong>${lorryTransportDisplay}</strong></td>
+                        <td style="padding: 1px 0; font-weight: 700;">Lorry Transport</td>
+                        <td style="padding: 1px 0; font-weight: 700;">: &nbsp;<strong>${lorryTransportDisplay}</strong></td>
                       </tr>
                       <tr>
-                        <td style="padding: 1px 0;">LR No</td>
-                        <td style="padding: 1px 0;">: &nbsp;<strong>${lrNoDisplay}</strong></td>
+                        <td style="padding: 1px 0; font-weight: 700;">LR No</td>
+                        <td style="padding: 1px 0; font-weight: 700;">: &nbsp;<strong>${lrNoDisplay}</strong></td>
                       </tr>
                       <tr>
-                        <td style="padding: 1px 0;">Date</td>
-                        <td style="padding: 1px 0;">: &nbsp;<strong>${lrDateDisplay}</strong></td>
+                        <td style="padding: 1px 0; font-weight: 700;">Date</td>
+                        <td style="padding: 1px 0; font-weight: 700;">: &nbsp;<strong>${lrDateDisplay}</strong></td>
                       </tr>
                       <tr>
-                        <td style="padding: 1px 0;">Total Cases</td>
-                        <td style="padding: 1px 0;">: &nbsp;<strong>${totalCasesDisplay}</strong></td>
+                        <td style="padding: 1px 0; font-weight: 700;">Total Cases</td>
+                        <td style="padding: 1px 0; font-weight: 700;">: &nbsp;<strong>${totalCasesDisplay}</strong></td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
 
-                <div style="margin-top: 8px; padding-top: 4px; font-size: 11px;">
+                <div style="margin-top: 8px; padding-top: 4px; font-size: 12px; font-weight: 700;">
                   Rupees : &nbsp;<strong>${wordsClean}</strong>
                 </div>
               </div>
@@ -764,65 +769,65 @@ export const generateGstBillHtml = (bill: GstBillPrintData, copiesCount: number 
 
             <!-- Right Column: Calculations Table & Signatory -->
             <td style="width: 37%; padding: 0; vertical-align: top;">
-              <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 12px; font-weight: 700;">
                 <tbody>
                   <tr style="height: 22px;">
-                    <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width: 55%; font-weight: 600;">
+                    <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; width: 55%; font-weight: 700;">
                       Sub Total
                     </td>
-                    <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; width: 45%; font-weight: 600;">
+                    <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; width: 45%; font-weight: 700;">
                       ${formatCur(subtotal)}
                     </td>
                   </tr>
                   ${discountAmount > 0 ? `
                     <tr style="height: 22px;">
-                      <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 600;">
+                      <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 700;">
                         Less : Discount (${discountPercent}%)
                       </td>
-                      <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 600;">
+                      <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 700;">
                         ${formatCur(discountAmount)}
                       </td>
                     </tr>
                   ` : ''}
                   ${packingAmount > 0 ? `
                     <tr style="height: 22px;">
-                      <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 600;">
+                      <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 700;">
                         ADD : P &amp; F (${packingPercent}%)
                       </td>
-                      <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 600;">
+                      <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 700;">
                         ${formatCur(packingAmount)}
                       </td>
                     </tr>
                   ` : ''}
                   <tr style="height: 22px;">
-                    <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 600;">
+                    <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 700;">
                       CGST - ${cgstPct}%
                     </td>
-                    <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 600;">
+                    <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 700;">
                       ${formatCur(cgstAmt)}
                     </td>
                   </tr>
                   <tr style="height: 22px;">
-                    <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 600;">
+                    <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 700;">
                       SGST - ${sgstPct}%
                     </td>
-                    <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 600;">
+                    <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 700;">
                       ${formatCur(sgstAmt)}
                     </td>
                   </tr>
                   <tr style="height: 22px;">
-                    <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 600;">
+                    <td style="padding: 2px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 700;">
                       IGST - ${igstPct}%
                     </td>
-                    <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 600;">
+                    <td style="padding: 2px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 700;">
                       ${formatCur(igstAmt)}
                     </td>
                   </tr>
                   <tr style="height: 26px;">
-                    <td style="padding: 3px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 700; font-size: 12px;">
+                    <td style="padding: 3px 8px; border-bottom: 1px solid #000000; border-right: 1px solid #000000; font-weight: 800; font-size: 13px;">
                       Net Amount
                     </td>
-                    <td style="padding: 3px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 800; font-size: 14px;">
+                    <td style="padding: 3px 8px; text-align: right; border-bottom: 1px solid #000000; font-weight: 800; font-size: 15px;">
                       ${formatCur(grandTotalNum)}
                     </td>
                   </tr>
@@ -831,7 +836,7 @@ export const generateGstBillHtml = (bill: GstBillPrintData, copiesCount: number 
 
               <!-- For Company Name & Signature space -->
               <div style="padding: 4px 8px; text-align: center;">
-                <div style="font-size: 10.5px; font-weight: 600; text-transform: none;">
+                <div style="font-size: 11.5px; font-weight: 700; text-transform: none;">
                   For ${companyNameLine1}
                 </div>
                 <div style="height: 32px; display: flex; align-items: flex-end; justify-content: center;">
@@ -865,6 +870,7 @@ export const generateGstBillHtml = (bill: GstBillPrintData, copiesCount: number 
     }
     body {
       font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      font-weight: 700;
       background-color: #FFFFFF;
       color: #000000;
       margin: 0;
@@ -967,10 +973,10 @@ export const generateCustomerListPrintHtml = (
         <td class="text-center" style="width: 60px; font-weight:700; color:#475569;">${idDisplay}</td>
         <td style="font-weight:800; color:#0F172A;">
           ${c.name}
-          ${c.gst && c.gst !== 'N/A' ? `<div style="font-size:9.5px; color:#64748B; font-weight:600;">GSTIN: ${c.gst}</div>` : ''}
+          ${c.gst && c.gst !== 'N/A' ? `<div style="font-size:10.5px; color:#64748B; font-weight:700;">GSTIN: ${c.gst}</div>` : ''}
         </td>
-        <td style="font-size:11px; color:#334155; width:95px;">${c.mobile || '-'}</td>
-        <td style="font-size:10.5px; color:#475569; max-width:180px;">${c.address || '-'}</td>
+        <td style="font-size:12px; font-weight:700; color:#334155; width:95px;">${c.mobile || '-'}</td>
+        <td style="font-size:11.5px; font-weight:700; color:#475569; max-width:180px;">${c.address || '-'}</td>
         <td class="text-right" style="font-weight:700; color:#1E293B; width:105px;">₹ ${deb}</td>
         <td class="text-right" style="font-weight:700; color:#16A34A; width:105px;">₹ ${cred}</td>
         <td class="text-right" style="width:130px;">${balanceHtml}</td>
@@ -998,6 +1004,7 @@ export const generateCustomerListPrintHtml = (
       background: #ffffff;
       color: #000000;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
@@ -1014,20 +1021,20 @@ export const generateCustomerListPrintHtml = (
       margin-bottom: 10px;
     }
     .comp-name {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 900;
       letter-spacing: -0.01em;
       color: #0B4DB7;
     }
     .comp-sub {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #475569;
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
     .report-heading {
-      font-size: 14.5px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #0F172A;
       margin-top: 3px;
@@ -1039,18 +1046,19 @@ export const generateCustomerListPrintHtml = (
       border: 1px solid #BFDBFE;
       padding: 2px 8px;
       border-radius: 4px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       margin-top: 4px;
     }
     .meta-box {
       text-align: right;
-      font-size: 11px;
+      font-size: 12px;
+      font-weight: 700;
       color: #334155;
       line-height: 1.35;
     }
     .meta-bold {
-      font-weight: 700;
+      font-weight: 800;
       color: #000000;
     }
     .kpi-summary-grid {
@@ -1066,13 +1074,13 @@ export const generateCustomerListPrintHtml = (
       background-color: #F8FAFC;
     }
     .kpi-title {
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #64748B;
       text-transform: uppercase;
     }
     .kpi-val {
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 900;
       color: #0F172A;
       margin-top: 2px;
@@ -1080,7 +1088,8 @@ export const generateCustomerListPrintHtml = (
     .data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11px;
+      font-size: 12px;
+      font-weight: 700;
       border: 1px solid #000000;
     }
     thead {
@@ -1096,7 +1105,7 @@ export const generateCustomerListPrintHtml = (
       background-color: #F1F5F9;
       color: #0F172A;
       font-weight: 800;
-      font-size: 10.5px;
+      font-size: 11.5px;
       padding: 6px 5px;
       border: 1px solid #94A3B8;
       text-align: left;
@@ -1106,6 +1115,7 @@ export const generateCustomerListPrintHtml = (
       padding: 5px 5px;
       border: 1px solid #CBD5E1;
       vertical-align: middle;
+      font-weight: 700;
     }
     .text-center {
       text-align: center !important;
@@ -1117,7 +1127,7 @@ export const generateCustomerListPrintHtml = (
       background-color: #F8FAFC;
       border-top: 2px solid #000000 !important;
       border-bottom: 2px solid #000000 !important;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 900;
     }
     .signature-section {
@@ -1136,7 +1146,7 @@ export const generateCustomerListPrintHtml = (
       margin-bottom: 4px;
     }
     .sig-label {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #334155;
     }
@@ -1286,17 +1296,17 @@ export const generateLedgerStatementHtml = (
   <title>Account Statement - ${customerName} - ${compName}</title>
   <style>
     @page { size: A4 portrait; margin: 8mm 10mm; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #000; margin:0; padding:10px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #000; font-weight: 700; margin:0; padding:10px; }
     .header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
-    .title { font-size: 24px; font-weight: 900; color: #0B4DB7; }
-    .sub { font-size: 11px; color: #64748B; font-weight: 700; text-transform: uppercase; }
-    .date-badge { display: inline-block; background: #EFF6FF; color: #0B4DB7; border: 1px solid #BFDBFE; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-top: 4px; }
-    .table { width: 100%; border-collapse: collapse; font-size: 11.5px; border: 1px solid #000; margin-top: 8px; }
-    .table th { background: #F1F5F9; border: 1px solid #94A3B8; padding: 6px; font-weight: 800; font-size: 11px; }
-    .table td { border: 1px solid #CBD5E1; padding: 5px 6px; }
+    .title { font-size: 25px; font-weight: 900; color: #0B4DB7; }
+    .sub { font-size: 12px; color: #64748B; font-weight: 700; text-transform: uppercase; }
+    .date-badge { display: inline-block; background: #EFF6FF; color: #0B4DB7; border: 1px solid #BFDBFE; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-top: 4px; }
+    .table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-weight: 700; border: 1px solid #000; margin-top: 8px; }
+    .table th { background: #F1F5F9; border: 1px solid #94A3B8; padding: 6px; font-weight: 800; font-size: 12px; }
+    .table td { border: 1px solid #CBD5E1; padding: 5px 6px; font-weight: 700; }
     .text-center { text-align: center; }
     .text-right { text-align: right; }
-    .totals td { background: #F8FAFC; border-top: 2px solid #000; font-weight: 800; font-size: 12px; }
+    .totals td { background: #F8FAFC; border-top: 2px solid #000; font-weight: 800; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -1304,10 +1314,10 @@ export const generateLedgerStatementHtml = (
     <div>
       <div class="title">${compName}</div>
       <div class="sub">${compSub}</div>
-      <h2 style="font-size:15px; margin-top:4px;">ACCOUNT STATEMENT: ${customerName}</h2>
+      <h2 style="font-size:16px; margin-top:4px;">ACCOUNT STATEMENT: ${customerName}</h2>
       ${dateRangeText ? `<div class="date-badge">${dateRangeText}</div>` : ''}
     </div>
-    <div style="text-align:right; font-size:11.5px;">
+    <div style="text-align:right; font-size:12.5px; font-weight:700;">
       <div>Generated: <b>${currentDate}</b></div>
       <div>Total Entries: <b>${ledgerEntries.length}</b></div>
     </div>
@@ -1390,27 +1400,27 @@ export const generateParticularsListPrintHtml = (particulars: any[], dateRangeTe
   <title>Particulars Bills Master Report - ${compName} - ${currentDate}</title>
   <style>
     @page { size: A4 landscape; margin: 8mm 10mm; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #000; margin:0; padding:10px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #000; font-weight: 700; margin:0; padding:10px; }
     .header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
-    .title { font-size: 24px; font-weight: 900; color: #0B4DB7; }
-    .date-badge { display: inline-block; background: #EFF6FF; color: #0B4DB7; border: 1px solid #BFDBFE; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-top: 4px; }
-    .table { width: 100%; border-collapse: collapse; font-size: 11px; border: 1px solid #000; margin-top: 8px; }
+    .title { font-size: 25px; font-weight: 900; color: #0B4DB7; }
+    .date-badge { display: inline-block; background: #EFF6FF; color: #0B4DB7; border: 1px solid #BFDBFE; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-top: 4px; }
+    .table { width: 100%; border-collapse: collapse; font-size: 12px; font-weight: 700; border: 1px solid #000; margin-top: 8px; }
     .table th { background: #F1F5F9; border: 1px solid #94A3B8; padding: 6px; font-weight: 800; }
-    .table td { border: 1px solid #CBD5E1; padding: 5px 6px; }
+    .table td { border: 1px solid #CBD5E1; padding: 5px 6px; font-weight: 700; }
     .text-center { text-align: center; }
     .text-right { text-align: right; }
-    .totals td { background: #F8FAFC; border-top: 2px solid #000; font-weight: 900; font-size: 11.5px; }
+    .totals td { background: #F8FAFC; border-top: 2px solid #000; font-weight: 900; font-size: 12.5px; }
   </style>
 </head>
 <body>
   <div class="header">
     <div>
       <div class="title">${compName}</div>
-      <div style="font-size:11px; font-weight:700; color:#475569; text-transform:uppercase;">${compSub}</div>
-      <h2 style="font-size:15px; margin-top:4px;">PARTICULARS BILLS MASTER REPORT</h2>
+      <div style="font-size:12px; font-weight:700; color:#475569; text-transform:uppercase;">${compSub}</div>
+      <h2 style="font-size:16px; margin-top:4px;">PARTICULARS BILLS MASTER REPORT</h2>
       ${dateRangeText ? `<div class="date-badge">${dateRangeText}</div>` : ''}
     </div>
-    <div style="text-align:right; font-size:11.5px;">
+    <div style="text-align:right; font-size:12.5px; font-weight:700;">
       <div>Generated: <b>${currentDate}</b></div>
       <div>Total Bills: <b>${particulars.length}</b></div>
     </div>
@@ -1473,21 +1483,21 @@ export const generateCompaniesListPrintHtml = (companies: any[]): string => {
   <title>Companies List - ${compName} - ${currentDate}</title>
   <style>
     @page { size: A4 portrait; margin: 8mm 10mm; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin:0; padding:10px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 700; margin:0; padding:10px; }
     .header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
-    .table { width: 100%; border-collapse: collapse; font-size: 11.5px; border: 1px solid #000; }
+    .table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-weight: 700; border: 1px solid #000; }
     .table th { background: #F1F5F9; border: 1px solid #94A3B8; padding: 7px; font-weight: 800; }
-    .table td { border: 1px solid #CBD5E1; padding: 6px; }
+    .table td { border: 1px solid #CBD5E1; padding: 6px; font-weight: 700; }
     .text-center { text-align: center; }
   </style>
 </head>
 <body>
   <div class="header">
     <div>
-      <div style="font-size:24px; font-weight:900; color:#0B4DB7;">${compName}</div>
-      <h2 style="font-size:15px;">COMPANIES DIRECTORY</h2>
+      <div style="font-size:25px; font-weight:900; color:#0B4DB7;">${compName}</div>
+      <h2 style="font-size:16px;">COMPANIES DIRECTORY</h2>
     </div>
-    <div style="text-align:right; font-size:11.5px;">
+    <div style="text-align:right; font-size:12.5px; font-weight:700;">
       <div>Date: <b>${currentDate}</b></div>
       <div>Total Companies: <b>${companies.length}</b></div>
     </div>
@@ -1529,10 +1539,10 @@ export const generateProductsListPrintHtml = (products: any[], categoryTitle?: s
     <tr>
       <td class="text-center" style="width:35px;">${typeTitle === 'ALL' ? idx + 1 : (p.slNo || idx + 1)}</td>
       <td style="font-weight:700; color:#0F172A;">${p.name}</td>
-      <td style="color:#1E40AF; font-weight:600;">${p.category || 'General'}</td>
-      <td class="text-center" style="color:#475569;">${p.unit || 'Box'}</td>
-      <td class="text-center" style="font-weight:600; font-size:10.5px; color:#4338CA;">${p.productType || 'Retail'}</td>
-      <td style="text-align:right; color:#64748B;">${p.mrp ? '₹' + Number(p.mrp).toFixed(2) : '-'}</td>
+      <td style="color:#1E40AF; font-weight:700;">${p.category || 'General'}</td>
+      <td class="text-center" style="color:#475569; font-weight:700;">${p.unit || 'Box'}</td>
+      <td class="text-center" style="font-weight:700; font-size:11.5px; color:#4338CA;">${p.productType || 'Retail'}</td>
+      <td style="text-align:right; font-weight:700; color:#64748B;">${p.mrp ? '₹' + Number(p.mrp).toFixed(2) : '-'}</td>
       <td style="text-align:right; font-weight:700; color:#0F172A;">₹${(parseFloat(p.rate) || 0).toFixed(2)}</td>
     </tr>
   `).join('');
@@ -1545,21 +1555,21 @@ export const generateProductsListPrintHtml = (products: any[], categoryTitle?: s
   <title>Products Catalog${modeTitle} - ${compName} - ${currentDate}</title>
   <style>
     @page { size: A4 portrait; margin: 8mm 10mm; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin:0; padding:10px; color:#0F172A; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight:700; margin:0; padding:10px; color:#0F172A; }
     .header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
-    .table { width: 100%; border-collapse: collapse; font-size: 11px; border: 1px solid #94A3B8; }
-    .table th { background: #F1F5F9; border: 1px solid #94A3B8; padding: 6px; font-weight: 800; font-size:11px; }
-    .table td { border: 1px solid #CBD5E1; padding: 5px 6px; }
+    .table { width: 100%; border-collapse: collapse; font-size: 12px; font-weight:700; border: 1px solid #94A3B8; }
+    .table th { background: #F1F5F9; border: 1px solid #94A3B8; padding: 6px; font-weight: 800; font-size:12px; }
+    .table td { border: 1px solid #CBD5E1; padding: 5px 6px; font-weight:700; }
     .text-center { text-align: center; }
   </style>
 </head>
 <body>
   <div class="header">
     <div>
-      <div style="font-size:22px; font-weight:900; color:#0B4DB7; letter-spacing:0.02em;">${compName}</div>
-      <h2 style="font-size:14px; margin:3px 0 0 0; color:#1E293B;">PRODUCT MASTER CATALOG${modeTitle}${catTitle}</h2>
+      <div style="font-size:23px; font-weight:900; color:#0B4DB7; letter-spacing:0.02em;">${compName}</div>
+      <h2 style="font-size:15px; margin:3px 0 0 0; color:#1E293B;">PRODUCT MASTER CATALOG${modeTitle}${catTitle}</h2>
     </div>
-    <div style="text-align:right; font-size:11px; color:#334155;">
+    <div style="text-align:right; font-size:12px; font-weight:700; color:#334155;">
       <div>Date: <b>${currentDate}</b></div>
       <div>Total Products: <b>${products.length}</b></div>
     </div>

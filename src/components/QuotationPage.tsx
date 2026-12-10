@@ -181,6 +181,7 @@ export const QuotationPage: FC<QuotationPageProps> = ({
       billNo: quotation.billNo || '',
       date: quotation.date || '',
       customerName: quotation.customerName || '',
+      agent: quotation.agent || '',
       customerPhone: quotation.customerPhone || '',
       customerAddress: quotation.customerAddress || '',
       customerGst: quotation.customerGst || '',

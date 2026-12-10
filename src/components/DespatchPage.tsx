@@ -557,17 +557,17 @@ export const DespatchPage: React.FC = () => {
     const rowsHtml = filteredDespatches
       .map(
         (d, idx) => `
-        <tr style="border-bottom: 1px solid #CBD5E1; font-size: 12px; ${idx % 2 === 1 ? 'background-color: #F8FAFC;' : ''}">
+        <tr style="border-bottom: 1px solid #CBD5E1; font-size: 13px; font-weight: 700; ${idx % 2 === 1 ? 'background-color: #F8FAFC;' : ''}">
           <td style="padding: 6px 8px; text-align: center; font-weight: 700; border-right: 1px solid #E2E8F0;">${d.sNo}</td>
           <td style="padding: 6px 8px; text-align: center; font-weight: 700; color: #1E40AF; border-right: 1px solid #E2E8F0;">${d.billNo ? '#' + d.billNo : '-'}</td>
-          <td style="padding: 6px 8px; text-align: center; border-right: 1px solid #E2E8F0;">${d.date}</td>
+          <td style="padding: 6px 8px; text-align: center; font-weight: 700; border-right: 1px solid #E2E8F0;">${d.date}</td>
           <td style="padding: 6px 10px; font-weight: 700; text-transform: uppercase; border-right: 1px solid #E2E8F0;">${d.partyName}</td>
-          <td style="padding: 6px 10px; border-right: 1px solid #E2E8F0;">${d.place || '-'}</td>
+          <td style="padding: 6px 10px; font-weight: 700; border-right: 1px solid #E2E8F0;">${d.place || '-'}</td>
           <td style="padding: 6px 8px; text-align: center; font-weight: 800; border-right: 1px solid #E2E8F0;">${d.bundles || '1'}</td>
           <td style="padding: 6px 8px; text-align: center; font-weight: 700; color: #1E3A8A; border-right: 1px solid #E2E8F0;">${d.transport || '-'}</td>
           <td style="padding: 6px 8px; text-align: center; font-weight: 700; font-family: monospace; border-right: 1px solid #E2E8F0;">${d.lrNo || '-'}</td>
-          <td style="padding: 6px 8px; text-align: center; border-right: 1px solid #E2E8F0;">${d.partyNo || '-'}</td>
-          <td style="padding: 6px 10px;">${d.agent || '-'}</td>
+          <td style="padding: 6px 8px; text-align: center; font-weight: 700; border-right: 1px solid #E2E8F0;">${d.partyNo || '-'}</td>
+          <td style="padding: 6px 10px; font-weight: 700;">${d.agent || '-'}</td>
         </tr>
       `
       )
@@ -586,17 +586,17 @@ export const DespatchPage: React.FC = () => {
         <title>Despatch Sheet - ${firmName}</title>
         <style>
           @page { size: A4 landscape; margin: 8mm; }
-          body { font-family: Arial, "Helvetica Neue", sans-serif; margin: 0; padding: 0; color: #000; }
+          body { font-family: Arial, "Helvetica Neue", sans-serif; margin: 0; padding: 0; color: #000; font-weight: 700; }
           table { width: 100%; border-collapse: collapse; }
-          th { background-color: #DCE7F5; color: #0F172A; font-weight: 800; padding: 8px 6px; text-align: center; font-size: 12px; border: 1px solid #B0C4DE; }
-          td { border: 1px solid #CBD5E1; }
+          th { background-color: #DCE7F5; color: #0F172A; font-weight: 800; padding: 8px 6px; text-align: center; font-size: 13px; border: 1px solid #B0C4DE; }
+          td { border: 1px solid #CBD5E1; font-weight: 700; }
         </style>
       </head>
       <body>
         <div style="text-align: center; margin-bottom: 12px;">
-          <h2 style="margin: 0; text-transform: uppercase; font-size: 18px; color: #1E3A8A;">${firmName}</h2>
-          <div style="font-size: 14px; font-weight: 800; margin-top: 2px;">${subTitle}</div>
-          <div style="font-size: 11px; color: #64748B; margin-top: 2px;">Generated on ${new Date().toLocaleDateString('en-IN')} | Total Records: ${filteredDespatches.length} | Total Bundles: ${totalBundles}</div>
+          <h2 style="margin: 0; text-transform: uppercase; font-size: 19px; color: #1E3A8A;">${firmName}</h2>
+          <div style="font-size: 15px; font-weight: 800; margin-top: 2px;">${subTitle}</div>
+          <div style="font-size: 12px; font-weight: 700; color: #64748B; margin-top: 2px;">Generated on ${new Date().toLocaleDateString('en-IN')} | Total Records: ${filteredDespatches.length} | Total Bundles: ${totalBundles}</div>
         </div>
         <table>
           <thead>

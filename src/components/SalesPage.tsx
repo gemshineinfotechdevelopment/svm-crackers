@@ -302,6 +302,7 @@ export const SalesPage: FC<SalesPageProps> = ({ onNewEstimate, onNewQuotation, o
       billNo: bill.billNo || '',
       date: bill.date || '',
       customerName: bill.customerName || '',
+      agent: bill.agent || '',
       customerPhone: bill.customerPhone || bill.customerMobile || '',
       customerAddress: bill.customerAddress || bill.address || '',
       customerGst: bill.customerGst || bill.gst || '',
