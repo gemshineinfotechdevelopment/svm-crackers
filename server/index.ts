@@ -26,7 +26,7 @@ import { seedDefaultAdmin } from './controllers/authController';
 import { backfillMissingYears } from './utils/yearUtils';
 
 const app: Application = express();
-const PORT = process.env.PORT || 5017;
+const PORT = process.env.PORT || 5015;
 
 // Connect Database, Seed default admin & Backfill historical years safely
 connectDB().then(async () => {
@@ -48,6 +48,8 @@ const allowedOrigins = [
   'http://127.0.0.1:5173',
   'http://localhost:5174',
   'http://127.0.0.1:5174',
+  'http://localhost:5015',
+  'http://127.0.0.1:5015',
   'http://localhost:5017',
   'http://127.0.0.1:5017',
   'http://localhost:3000',

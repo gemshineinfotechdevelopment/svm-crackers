@@ -1,5 +1,5 @@
 // SVM Crackers Service Worker
-const CACHE_NAME = 'svm-crackers-v1';
+const CACHE_NAME = 'svm-crackers-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
@@ -38,8 +38,15 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Bypass API requests and non-GET requests so database operations are never cached
-  if (event.request.method !== 'GET' || url.pathname.startsWith('/api') || url.pathname.includes('/api/')) {
+  // Bypass API requests, non-GET requests, and Vite dev modules so database/dev operations are never cached
+  if (
+    event.request.method !== 'GET' ||
+    url.pathname.startsWith('/api') ||
+    url.pathname.includes('/api/') ||
+    url.pathname.startsWith('/src/') ||
+    url.pathname.startsWith('/@') ||
+    url.pathname.startsWith('/node_modules/')
+  ) {
     return;
   }
 

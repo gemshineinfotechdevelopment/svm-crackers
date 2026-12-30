@@ -346,10 +346,20 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
     }
     return [{ id: '1', particular: '', pktUnit: '1 Box', rate: '0', quantity: '1', pcs: '0', amount: '0' }];
   });
+  const [selectedRowIndex, setSelectedRowIndex] = useState<number | null>(null);
+  const productRowElRefs = useRef<Record<number, HTMLTableRowElement | null>>({});
+  const productRowInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+
+  useEffect(() => {
+    setSelectedRowIndex((prev) => {
+      if (prev === null) return null;
+      if (productRows.length === 0) return null;
+      return prev >= productRows.length ? productRows.length - 1 : prev;
+    });
+  }, [productRows.length]);
 
   // 5. Payment Info Right Box State
   const [discountPercent, setDiscountPercent] = useState<string>(() => initialDraft?.discountPercent || '0');
-  const [discountRs, setDiscountRs] = useState<string>(() => initialDraft?.discountRs || '0');
   const [packingRs, setPackingRs] = useState<string>(() => initialDraft?.packingRs || '');
   const [packingPercent, setPackingPercent] = useState<string>(() => initialDraft?.packingPercent || '');
   const [remarks, setRemarks] = useState<string>(() => initialDraft?.remarks || '');
@@ -379,8 +389,19 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
         ? sess.productRows
         : [{ id: '1', particular: '', pktUnit: '1 Box', rate: '0', quantity: '1', pcs: '0', amount: '0' }]
     );
-    setDiscountPercent(sess.discountPercent || '0');
-    setDiscountRs(sess.discountRs || '0');
+    setDiscountPercent(() => {
+      if ((parseFloat(sess.discountPercent || '0') || 0) > 0) return sess.discountPercent;
+      const oldRs = parseFloat(sess.discountRs || '0') || 0;
+      const sessSub = (sess.productRows || []).reduce(
+        (sum, r) => sum + (parseFloat(r.quantity) || 0) * (parseFloat(r.rate) || 0),
+        0
+      );
+      if (oldRs > 0 && sessSub > 0) {
+        const pct = (oldRs / sessSub) * 100;
+        return Number.isInteger(pct) ? String(pct) : pct.toFixed(2);
+      }
+      return '0';
+    });
     setPackingRs(sess.packingRs || '');
     setPackingPercent(sess.packingPercent || '');
     setRemarks(sess.remarks || '');
@@ -418,7 +439,7 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
             priceMap: selectedPriceMap,
             productRows,
             discountPercent,
-            discountRs,
+            discountRs: '0',
             packingRs,
             packingPercent,
             remarks,
@@ -451,7 +472,6 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
     selectedPriceMap,
     productRows,
     discountPercent,
-    discountRs,
     packingRs,
     packingPercent,
     remarks,
@@ -531,7 +551,7 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
           priceMap: selectedPriceMap,
           productRows,
           discountPercent,
-          discountRs,
+          discountRs: '0',
           packingRs,
           packingPercent,
           remarks,
@@ -671,8 +691,19 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
           customerAddress: foundBill.customerAddress || '',
           companyName: foundBill.companyName || storeSettings.companyName || 'S.V.M Fireworks Agencies',
           productRows: loadedRows,
-          discountPercent: String(foundBill.discountPercent ?? '0'),
-          discountRs: String(foundBill.discount ?? '0'),
+          discountPercent: (() => {
+            if (foundBill.discountPercent !== undefined && foundBill.discountPercent !== null && String(foundBill.discountPercent).trim() !== '' && (parseFloat(String(foundBill.discountPercent)) || 0) > 0) {
+              return String(foundBill.discountPercent);
+            }
+            const discAmt = parseFloat(String(foundBill.discount || '0')) || 0;
+            const subAmt = parseFloat(String(foundBill.amount || foundBill.subTotal || '0')) || 0;
+            if (discAmt > 0 && subAmt > 0) {
+              const pct = (discAmt / subAmt) * 100;
+              return Number.isInteger(pct) ? String(pct) : pct.toFixed(2);
+            }
+            return '0';
+          })(),
+          discountRs: '0',
           packingRs: String(foundBill.packing ?? ''),
           packingPercent: String(foundBill.packingPercent ?? ''),
           remarks: foundBill.notes || '',
@@ -1065,8 +1096,18 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
       setBillDate(editBillData.date || getInitialDateStr());
       if (editBillData.rateType) setRateType(editBillData.rateType);
       if (editBillData.priceMap) setSelectedPriceMap(editBillData.priceMap);
-      setDiscountRs(String(editBillData.discount ?? '0'));
-      setDiscountPercent(String(editBillData.discountPercent ?? '0'));
+      setDiscountPercent(() => {
+        if (editBillData.discountPercent !== undefined && editBillData.discountPercent !== null && String(editBillData.discountPercent).trim() !== '' && (parseFloat(String(editBillData.discountPercent)) || 0) > 0) {
+          return String(editBillData.discountPercent);
+        }
+        const discAmt = parseFloat(String(editBillData.discount || '0')) || 0;
+        const subAmt = parseFloat(String(editBillData.amount || editBillData.subTotal || '0')) || 0;
+        if (discAmt > 0 && subAmt > 0) {
+          const pct = (discAmt / subAmt) * 100;
+          return Number.isInteger(pct) ? String(pct) : pct.toFixed(2);
+        }
+        return '0';
+      });
       setPackingRs(String(editBillData.packing ?? ''));
       setCompanyName(editBillData.companyName || storeSettings.companyName || 'S.V.M Fireworks Agencies');
       setPaymentMode(editBillData.paymentMode || 'Cash');
@@ -1130,16 +1171,10 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
     }, 0);
   }, [productRows]);
 
-  const hasDiscountRs = (parseFloat(discountRs) || 0) > 0;
-  const hasDiscountPercent = !hasDiscountRs && (parseFloat(discountPercent) || 0) > 0;
-
   const discountAmount = useMemo(() => {
-    const dVal = parseFloat(discountRs) || 0;
     const dPct = parseFloat(discountPercent) || 0;
-    if (dVal > 0) return dVal;
-    if (dPct > 0) return (subtotal * dPct) / 100;
-    return 0;
-  }, [discountRs, discountPercent, subtotal]);
+    return dPct > 0 ? (subtotal * dPct) / 100 : 0;
+  }, [discountPercent, subtotal]);
 
   const packingAmount = useMemo(() => {
     const pVal = parseFloat(packingRs) || 0;
@@ -1274,6 +1309,38 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
 
   const handleDeleteRow = (id: string) => {
     setProductRows((prev) => prev.filter((r) => r.id !== id));
+  };
+
+  // Up / Down arrow navigation across product list rows
+  const handleRowKeyDown = (
+    e: React.KeyboardEvent,
+    idx: number,
+    field?: 'particular' | 'pktUnit' | 'rate' | 'quantity' | 'pcs'
+  ) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (productRows.length === 0) return;
+
+    const targetIdx =
+      e.key === 'ArrowDown'
+        ? Math.min(productRows.length - 1, idx + 1)
+        : Math.max(0, idx - 1);
+
+    setSelectedRowIndex(targetIdx);
+    const targetRow = productRows[targetIdx];
+    if (!targetRow) return;
+
+    if (field) {
+      const targetInput = productRowInputRefs.current[`${targetRow.id}-${field}`];
+      if (targetInput) {
+        targetInput.focus();
+        targetInput.select?.();
+      }
+    } else {
+      productRowElRefs.current[targetIdx]?.focus();
+    }
+    productRowElRefs.current[targetIdx]?.scrollIntoView({ block: 'nearest' });
   };
 
   // Helper to validate product quantities and out-of-stock status for billing
@@ -1547,8 +1614,8 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
         companyWhatsapp: storeSettings.whatsapp,
         logoUrl: storeSettings.logoUrl,
         subtotal: subtotal,
-        discount: hasDiscountRs ? `₹${discountAmount}` : discountAmount,
-        discountPercent: hasDiscountPercent ? discountPercent : '',
+        discount: discountAmount,
+        discountPercent: discountPercent,
         packing: packingAmount,
         packingCharges: packingAmount,
         packingPercent: packingPercent,
@@ -1712,8 +1779,8 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
       companyWhatsapp: storeSettings.whatsapp,
       logoUrl: storeSettings.logoUrl,
       subtotal: subtotal,
-      discount: hasDiscountRs ? `₹${discountAmount}` : discountAmount,
-      discountPercent: hasDiscountPercent ? discountPercent : '',
+      discount: discountAmount,
+      discountPercent: discountPercent,
       packing: packingAmount,
       packingCharges: packingAmount,
       packingPercent: packingPercent,
@@ -1752,7 +1819,6 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
     setProductRows([
       { id: '1', particular: '', pktUnit: '1 Box', rate: '0', quantity: '1', pcs: '0', amount: '0' },
     ]);
-    setDiscountRs('0');
     setDiscountPercent('0');
     setPackingRs('');
     setPackingPercent('');
@@ -2658,11 +2724,27 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                   </TableHead>
                   <TableBody>
                     {/* Active Product Rows */}
-                    {productRows.map((row, idx) => (
+                    {productRows.map((row, idx) => {
+                      const isRowSelected = selectedRowIndex === idx;
+                      return (
                       <TableRow
                         key={row.id}
+                        ref={(el) => {
+                          productRowElRefs.current[idx] = el;
+                        }}
+                        tabIndex={0}
+                        onClick={() => setSelectedRowIndex(idx)}
+                        onFocus={() => setSelectedRowIndex(idx)}
+                        onKeyDown={(e) => handleRowKeyDown(e, idx)}
                         sx={{
-                          '&:hover': { bgcolor: '#F1F7FD' },
+                          cursor: 'pointer',
+                          outline: 'none',
+                          bgcolor: isRowSelected ? '#BFDBFE' : '#FFFFFF',
+                          boxShadow: isRowSelected ? 'inset 3px 0 0 #1E40AF' : 'none',
+                          transition: 'background-color 0.12s ease',
+                          '&:hover': {
+                            bgcolor: isRowSelected ? '#93C5FD' : '#DBEAFE',
+                          },
                           '& td': { borderBottom: '1px solid #E2E8F0', py: 0.4 },
                         }}
                       >
@@ -2674,9 +2756,14 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                         {/* Product Name */}
                         <TableCell sx={{ p: 0.5 }}>
                           <input
+                            ref={(el) => {
+                              productRowInputRefs.current[`${row.id}-particular`] = el;
+                            }}
                             type="text"
                             value={row.particular}
                             onChange={(e) => handleRowChange(row.id, 'particular', e.target.value)}
+                            onFocus={() => setSelectedRowIndex(idx)}
+                            onKeyDown={(e) => handleRowKeyDown(e, idx, 'particular')}
                             placeholder="Enter item name..."
                             style={{
                               width: '100%',
@@ -2693,9 +2780,14 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                         {/* Content */}
                         <TableCell sx={{ p: 0.5 }}>
                           <input
+                            ref={(el) => {
+                              productRowInputRefs.current[`${row.id}-pktUnit`] = el;
+                            }}
                             type="text"
                             value={row.pktUnit}
                             onChange={(e) => handleRowChange(row.id, 'pktUnit', e.target.value)}
+                            onFocus={() => setSelectedRowIndex(idx)}
+                            onKeyDown={(e) => handleRowKeyDown(e, idx, 'pktUnit')}
                             style={{
                               width: '100%',
                               border: 'none',
@@ -2710,9 +2802,14 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                         {/* Rate */}
                         <TableCell sx={{ textAlign: 'right', p: 0.5 }}>
                           <input
+                            ref={(el) => {
+                              productRowInputRefs.current[`${row.id}-rate`] = el;
+                            }}
                             type="number"
                             value={row.rate}
                             onChange={(e) => handleRowChange(row.id, 'rate', e.target.value)}
+                            onFocus={() => setSelectedRowIndex(idx)}
+                            onKeyDown={(e) => handleRowKeyDown(e, idx, 'rate')}
                             onWheel={(e) => (e.target as HTMLElement).blur()}
                             style={{
                               width: '100%',
@@ -2730,10 +2827,15 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                         {/* Qty */}
                         <TableCell sx={{ textAlign: 'center', p: 0.5 }}>
                           <input
+                            ref={(el) => {
+                              productRowInputRefs.current[`${row.id}-quantity`] = el;
+                            }}
                             type="number"
                             min="1"
                             value={row.quantity}
                             onChange={(e) => handleRowChange(row.id, 'quantity', e.target.value)}
+                            onFocus={() => setSelectedRowIndex(idx)}
+                            onKeyDown={(e) => handleRowKeyDown(e, idx, 'quantity')}
                             onWheel={(e) => (e.target as HTMLElement).blur()}
                             style={{
                               width: '100%',
@@ -2751,10 +2853,15 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                         {/* Pcs */}
                         <TableCell sx={{ textAlign: 'center', p: 0.5 }}>
                           <input
+                            ref={(el) => {
+                              productRowInputRefs.current[`${row.id}-pcs`] = el;
+                            }}
                             type="number"
                             min="0"
                             value={row.pcs ?? '0'}
                             onChange={(e) => handleRowChange(row.id, 'pcs', e.target.value)}
+                            onFocus={() => setSelectedRowIndex(idx)}
+                            onKeyDown={(e) => handleRowKeyDown(e, idx, 'pcs')}
                             onWheel={(e) => (e.target as HTMLElement).blur()}
                             style={{
                               width: '100%',
@@ -2778,14 +2885,18 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                         <TableCell sx={{ textAlign: 'center', p: 0.2 }}>
                           <IconButton
                             size="small"
-                            onClick={() => handleDeleteRow(row.id)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDeleteRow(row.id);
+                            }}
                             sx={{ color: '#94A3B8', '&:hover': { color: '#DC2626' }, p: 0.2 }}
                           >
                             <DeleteOutlineRoundedIcon sx={{ fontSize: 15 }} />
                           </IconButton>
                         </TableCell>
                       </TableRow>
-                    ))}
+                      );
+                    })}
 
                     {/* Empty Grid Visual Fillers to match the software screenshot height */}
                     {Array.from({ length: emptyRowsCount }).map((_, i) => (
@@ -2845,53 +2956,11 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
                 <input
                   type="number"
                   value={discountPercent}
-                  disabled={hasDiscountRs}
                   placeholder="0"
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setDiscountPercent(val);
-                    if ((parseFloat(val) || 0) > 0) {
-                      setDiscountRs('');
-                    }
-                  }}
+                  onChange={(e) => setDiscountPercent(e.target.value)}
                   onWheel={(e) => (e.target as HTMLElement).blur()}
                   className="erp-input"
-                  style={{
-                    width: '150px',
-                    textAlign: 'right',
-                    backgroundColor: hasDiscountRs ? '#E2E8F0' : undefined,
-                    color: hasDiscountRs ? '#94A3B8' : undefined,
-                    cursor: hasDiscountRs ? 'not-allowed' : undefined,
-                  }}
-                />
-              </Box>
-
-              {/* Discount ( Rs. ) */}
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <Typography sx={{ fontSize: '12px', fontWeight: 600, color: '#0F172A' }}>
-                  Discount ( Rs. )
-                </Typography>
-                <input
-                  type="number"
-                  value={discountRs}
-                  disabled={hasDiscountPercent}
-                  placeholder="0"
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setDiscountRs(val);
-                    if ((parseFloat(val) || 0) > 0) {
-                      setDiscountPercent('');
-                    }
-                  }}
-                  onWheel={(e) => (e.target as HTMLElement).blur()}
-                  className="erp-input"
-                  style={{
-                    width: '150px',
-                    textAlign: 'right',
-                    backgroundColor: hasDiscountPercent ? '#E2E8F0' : undefined,
-                    color: hasDiscountPercent ? '#94A3B8' : undefined,
-                    cursor: hasDiscountPercent ? 'not-allowed' : undefined,
-                  }}
+                  style={{ width: '150px', textAlign: 'right' }}
                 />
               </Box>
 

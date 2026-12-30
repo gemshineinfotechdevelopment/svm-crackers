@@ -25,8 +25,8 @@ const getApiBaseUrl = (): string => {
     return '/api';
   }
 
-  // Default to local backend server on Port 5017
-  return 'http://localhost:5017/api';
+  // Default to local backend server on Port 5015
+  return 'http://localhost:5015/api';
 };
 
 export const API_BASE_URL = getApiBaseUrl();
