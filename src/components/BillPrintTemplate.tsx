@@ -363,10 +363,10 @@ export const BillPrintTemplate: React.FC<BillPrintTemplateProps> = ({ bill }) =>
     }
   }
 
-  // Net Amount
+  // Net Amount (Rounded off to nearest Rupee)
   const netCalculated = Math.max(0, subtotal - discountAmount + packingAmount);
   const rawTotalNum = parseFloat(String(bill.total || 0).replace(/,/g, '')) || 0;
-  const grandTotalNum = rawTotalNum > 0 ? rawTotalNum : Math.round(netCalculated);
+  const grandTotalNum = Math.round(rawTotalNum > 0 ? rawTotalNum : netCalculated);
 
   const formattedDate = formatBillDate(bill.date);
   const invoiceTitle = bill.invoiceTitle || bill.title || (bill.isEstimate ? 'Estimate' : 'Estimate');

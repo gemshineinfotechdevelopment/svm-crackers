@@ -21,6 +21,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      if (
+        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+        'serviceWorker' in navigator
+      ) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          var hadController = Boolean(navigator.serviceWorker.controller);
+          Promise.all(regs.map(function (r) { return r.unregister(); })).then(function (results) {
+            var clearCaches = 'caches' in window
+              ? caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                })
+              : Promise.resolve();
+            clearCaches.then(function () {
+              if (hadController && results.some(Boolean) && !sessionStorage.getItem('svm_sw_cleared')) {
+                sessionStorage.setItem('svm_sw_cleared', '1');
+                window.location.reload();
+              }
+            });
+          });
+        });
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

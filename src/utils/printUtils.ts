@@ -143,7 +143,7 @@ export const generateBillHtml = (bill: BillPrintData): string => {
 
   const netCalculated = Math.max(0, subtotal - discountAmount + packingAmount);
   const rawTotalNum = parseFloat(String(bill.total || 0).replace(/,/g, '')) || 0;
-  const grandTotalNum = rawTotalNum > 0 ? rawTotalNum : Math.round(netCalculated);
+  const grandTotalNum = Math.round(rawTotalNum > 0 ? rawTotalNum : netCalculated);
 
   const formattedDate = formatBillDate(bill.date);
   const invoiceTitle = bill.invoiceTitle || bill.title || (bill.isEstimate ? 'Estimate' : 'Estimate');
@@ -535,7 +535,7 @@ export const generateGstBillHtml = (bill: GstBillPrintData, copiesCount: number 
   const netCalculated = taxableBase + taxSum;
 
   const rawTotalNum = parseFloat(String(bill.total || bill.netAmount || 0).replace(/,/g, '')) || 0;
-  const grandTotalNum = rawTotalNum > 0 ? rawTotalNum : Math.round(netCalculated);
+  const grandTotalNum = Math.round(rawTotalNum > 0 ? rawTotalNum : netCalculated);
 
   const amountInWords = numberToIndianWords(Math.round(grandTotalNum));
   const wordsClean = amountInWords

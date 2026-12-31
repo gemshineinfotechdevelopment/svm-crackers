@@ -298,7 +298,7 @@ export const GstBillPrintTemplate: React.FC<GstBillPrintTemplateProps> = ({ bill
   const netCalculated = taxableBase + taxSum;
 
   const rawTotalNum = parseFloat(String(bill.total || bill.netAmount || 0).replace(/,/g, '')) || 0;
-  const grandTotalNum = rawTotalNum > 0 ? rawTotalNum : Math.round(netCalculated);
+  const grandTotalNum = Math.round(rawTotalNum > 0 ? rawTotalNum : netCalculated);
 
   const amountInWords = numberToIndianWords(Math.round(grandTotalNum));
   const wordsClean = amountInWords

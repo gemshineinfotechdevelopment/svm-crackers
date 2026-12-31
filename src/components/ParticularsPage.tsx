@@ -1185,7 +1185,7 @@ export const ParticularsPage: FC<ParticularsPageProps> = ({
   }, [packingRs, packingPercent, subtotal]);
 
   const netPayment = useMemo(() => {
-    return Math.max(0, subtotal - discountAmount + packingAmount);
+    return Math.round(Math.max(0, subtotal - discountAmount + packingAmount));
   }, [subtotal, discountAmount, packingAmount]);
 
   // Duplicate for Multiple Customers State & Memo
